@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Onicus медиакит</title>
-<meta name="claude:search" content="Медиакит игрового автора Onicus: шапка канала с аватаром, цифры просмотров по площадкам, таблица аудитории по полу, возрасту и странам, описание формата и варианты сотрудничества для брендов и авторов. Оранжевая страница в стиле профиля канала, с кнопкой связи в Telegram. Похоже на медиакит блогера или страницу для рекламодателей.">
+<meta name="claude:search" content="Медиакит игрового автора Onicus: шапка канала с аватаром, цифры просмотров по площадкам, таблица аудитории по полу, возрасту и странам, описание формата и варианты сотрудничества для брендов и авторов. Оранжевая новогодняя страница в стиле профиля канала, с гирляндами, снежинками и кнопкой связи в Telegram. Похоже на медиакит блогера или страницу для рекламодателей.">
 <meta name="description" content="Onicus — игровой автор: короткие ролики с озвучкой про GTA 6 и игры. Около 485 тысяч просмотров в Instagram за 30 дней, аудитория — мужчины 18–44 из России и СНГ. Интеграции и коллаборации.">
 <meta property="og:title" content="Onicus — медиакит игрового автора">
 <meta property="og:description" content="Короткие ролики с озвучкой про GTA 6 и игры. Instagram, TikTok, YouTube. Интеграции и коллаборации.">
-<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image" content="assets/og-ny.jpg">
 <meta property="og:type" content="website">
-<link rel="icon" href="assets/avatar-sm.webp" type="image/webp">
+<link rel="icon" href="assets/avatar-ny-sm.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
@@ -33,6 +33,11 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
 .band{padding-block:clamp(40px,6vw,88px)}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}.btn:focus-visible,a:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+.garland{display:block;width:100%;pointer-events:none;overflow:visible}
+.garland .gl{animation:tw 2.6s ease-in-out infinite}
+.garland .gl:nth-child(3n){animation-delay:-.9s}.garland .gl:nth-child(3n+1){animation-delay:-1.7s}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:.85}}
+.flk{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -40,6 +45,7 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
 
 <style>
 .nav{position:sticky;top:0;z-index:5;background:var(--mar);color:#fff}
+.nav .garland{height:26px;margin-top:-8px}
 .nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Unbounded,sans-serif;font-weight:800;font-size:18px}
 .brand img{width:36px;height:36px;border-radius:50%;border:2px solid #fff}
@@ -50,7 +56,7 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
 </style>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="assets/avatar-sm.webp" alt="" width="36" height="36">Onicus</a>
+    <a class="brand" href="#top"><img src="assets/avatar-ny-sm.webp" alt="" width="36" height="36">Onicus</a>
     <nav aria-label="Разделы">
       <a href="#numbers">Цифры</a>
       <a href="#audience">Аудитория</a>
@@ -60,10 +66,11 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
     </nav>
     <a class="btn" href="https://t.me/Onikusss">Написать</a>
   </div>
+  <svg class="garland" data-g="nav" aria-hidden="true"></svg>
 </header>
 
 <style>
-.cover{height:clamp(170px,28vw,380px);background:var(--or) url(assets/cover.webp) center/cover no-repeat}
+.cover{height:clamp(170px,28vw,380px);background:var(--or) url(assets/cover-ny.webp) center 42%/cover no-repeat}
 .hero{position:relative;padding-bottom:clamp(36px,5vw,64px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
 .who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:end;margin-top:18px}
@@ -86,11 +93,11 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
 @media(max-width:480px){.who{grid-template-columns:minmax(0,1fr)}.ctas .btn{flex:1 1 100%;justify-content:center}}
 </style>
 <section class="hero" id="top">
-  <div class="cover" role="img" aria-label="Обложка канала Onicus: оранжевый фон с нарисованными игровыми и бытовыми предметами"></div>
+  <div class="cover" role="img" aria-label="Новогодняя обложка канала Onicus: оранжевый фон с нарисованными предметами, гирляндами, ёлкой и снежинками"></div>
   <div class="wrap">
     <div>
       <div class="who">
-        <img class="sticker" src="assets/avatar.webp" alt="Аватар Onicus: нарисованный парень в тёмных очках на оранжевом фоне" width="200" height="200">
+        <img class="sticker" src="assets/avatar-ny.webp" alt="Аватар Onicus: нарисованный парень в тёмных очках и новогодней шапке на оранжевом фоне с гирляндой" width="200" height="200">
         <div>
           <h1>Onicus</h1>
           <p class="handle">Игровой автор · Instagram, TikTok, YouTube</p>
@@ -117,7 +124,10 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
 
 <style>
 .num{background:var(--or);color:#1b0f0d}
+.num .head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
 .num h2{font-size:clamp(30px,4vw,46px);max-width:16em}
+.num .snow{width:min(300px,30vw);height:110px;flex:none}
+@media(max-width:700px){.num .snow{display:none}}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:32px;padding:0;list-style:none}
 .tile{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:22px;align-items:center;background:#fff;color:#1b0f0d;border-radius:24px;padding:24px 26px;box-shadow:0 0 0 5px #fff,0 9px 0 4px var(--mar)}
 .tile b{grid-row:span 2;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(34px,4vw,46px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
@@ -127,7 +137,7 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
 </style>
 <section class="num band" id="numbers">
   <div class="wrap">
-    <h2>Охват растёт с первых недель</h2>
+    <div class="head"><h2>Охват растёт с первых недель</h2><svg class="snow" viewBox="0 0 300 110" aria-hidden="true"><use href="#flake" x="40" y="58" width="56" height="56" transform="translate(-28 -28)"/><use href="#flake" x="150" y="30" width="36" height="36" transform="translate(-18 -18)"/><use href="#flake" x="250" y="66" width="70" height="70" transform="translate(-35 -35)"/><circle cx="100" cy="90" r="4" fill="#fff"/><circle cx="200" cy="20" r="3.5" fill="#fff"/><circle cx="290" cy="12" r="3" fill="#fff"/></svg></div>
     <ul class="tiles">
       <li class="tile"><b>640 тыс.+</b><span>просмотров за месяц</span><small>Instagram и TikTok вместе</small></li>
       <li class="tile"><b>485 тыс.</b><span>просмотров в Instagram</span><small>Reels за 30 дней, 290 тыс. уникальных зрителей</small></li>
@@ -221,7 +231,9 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
 </section>
 
 <style>
-.fmt{background:var(--mar);color:#fff}
+.fmt{background:var(--mar);color:#fff;position:relative}
+.fmt .garland{position:absolute;left:0;top:-4px;height:60px}
+.fmt.band{padding-top:clamp(64px,7vw,104px)}
 .fmt h2{font-size:clamp(30px,4vw,46px)}
 .fmt .intro{margin:14px 0 0;color:#f3cfc4;max-width:40em}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:32px;padding:0;list-style:none}
@@ -230,6 +242,7 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
 .cards p{margin:10px 0 0;color:#fbe5dc;font-size:16px}
 </style>
 <section class="fmt band" id="formats">
+  <svg class="garland" data-g="band" aria-hidden="true"></svg>
   <div class="wrap">
     <h2>Как можем поработать</h2>
     <p class="intro">Подойдут игры, игровые сервисы, девайсы, приложения и онлайн-школы. Условия и сроки обсуждаем под задачу.</p>
@@ -243,15 +256,17 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
 </section>
 
 <style>
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;background:var(--or);color:#1b0f0d;border-radius:32px;padding:clamp(28px,4vw,52px)}
+.contact .wrap{position:relative;padding-top:clamp(56px,6vw,80px)!important;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;background:var(--or);color:#1b0f0d;border-radius:32px;padding:clamp(28px,4vw,52px)}
 .contact h2{font-size:clamp(30px,4.4vw,52px)}
 .contact p{margin:12px 0 0;font-weight:600}
 .contact .btn{background:#1b0f0d;color:#fff;font-size:18px;min-height:56px;padding:14px 28px}
 .contact .tg{font-family:Unbounded,sans-serif;font-weight:600}
+.contact .garland{position:absolute;left:0;top:-4px;height:56px;border-radius:32px 32px 0 0}
 @media(max-width:720px){.contact .wrap{grid-template-columns:minmax(0,1fr)}.contact .btn{justify-content:center}}
 </style>
 <section class="contact band" id="contact">
   <div class="wrap">
+    <svg class="garland" data-g="card" aria-hidden="true"></svg>
     <div>
       <h2>Есть идея для ролика?</h2>
       <p>Пишите в Telegram: <span class="tg">@Onikusss</span>.</p>
@@ -277,6 +292,31 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
     </nav>
   </div>
 </footer>
-
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="flake" viewBox="-30 -30 60 60"><g class="flk"><g id="arm"><line x1="0" y1="0" x2="0" y2="-26"/><polyline points="-7,-19 0,-13 7,-19"/></g><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></g></symbol></svg>
+<script>
+{
+const C=['#ff3b3b','#ffd23f','#2ee06d','#3fa9ff','#ff5fd2'];
+const cfg={nav:{span:150,sag:7,top:4,k:.55,per:3},band:{span:260,sag:16,top:6,k:.9,per:4},card:{span:220,sag:14,top:6,k:.8,per:4}};
+const NS='http://www.w3.org/2000/svg';
+function draw(el){
+  const c=cfg[el.dataset.g],W=el.clientWidth;if(!W)return;
+  const n=Math.max(2,Math.round(W/c.span)),sp=W/n;let d='',b='',i=0;
+  for(let s=0;s<n;s++){
+    const x0=s*sp,x1=x0+sp,cx=x0+sp/2,cy=c.top+c.sag*2;
+    d+=`M${x0},${c.top} Q${cx},${cy} ${x1},${c.top} `;
+    for(let j=1;j<=c.per;j++){
+      const t=j/(c.per+1),x=(1-t)**2*x0+2*(1-t)*t*cx+t*t*x1,y=(1-t)**2*c.top+2*(1-t)*t*cy+t*t*c.top;
+      const col=C[i%C.length],r=(i%2?7:-7);i++;
+      b+=`<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${r}) scale(${c.k})"><circle class="gl" cx="0" cy="30" r="24" fill="${col}" opacity=".5"/><rect x="-6" y="-1" width="12" height="10" rx="2" fill="#2a1a12"/><path d="M0,8 C11,8 12,20 11,28 C10,36 5,41 0,41 C-5,41 -10,36 -11,28 C-12,20 -11,8 0,8Z" fill="${col}" stroke="#1b0f0d" stroke-width="2"/><ellipse cx="-4" cy="20" rx="2.6" ry="6" fill="#fff" opacity=".75"/></g>`;
+    }
+  }
+  el.setAttribute('viewBox',`0 0 ${W} ${el.clientHeight}`);
+  el.innerHTML=`<path d="${d}" fill="none" stroke="#1b0f0d" stroke-width="${2*c.k+0.6}" stroke-linecap="round"/>`+b;
+}
+const gs=[...document.querySelectorAll('.garland')];
+const garRO=new ResizeObserver(es=>es.forEach(e=>draw(e.target)));
+gs.forEach(g=>{draw(g);garRO.observe(g)});
+}
+</script>
 </body>
 </html>
