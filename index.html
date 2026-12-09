@@ -79,7 +79,7 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
 .plats svg{width:20px;height:20px;flex:none}
 .big{background:var(--mar);color:#fff;border-radius:28px;padding:clamp(22px,3vw,34px);margin-top:clamp(20px,3vw,40px)}
 .big p{margin:0}
-.big .n{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(52px,7vw,88px);line-height:1;letter-spacing:-.03em;color:var(--or2)}
+.big .n{white-space:nowrap;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(44px,5vw,72px);line-height:1;letter-spacing:-.03em;color:var(--or2)}
 .big .l{font-size:18px;font-weight:600;margin-top:10px}
 .big .s{color:#f3cfc4;font-size:15px;margin-top:14px}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.big{margin-top:0}}
@@ -118,11 +118,11 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
 <style>
 .num{background:var(--or);color:#1b0f0d}
 .num h2{font-size:clamp(30px,4vw,46px);max-width:16em}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:26px;margin-top:32px;padding:0;list-style:none}
-.tile{background:#fff;color:#1b0f0d;border-radius:24px;padding:24px;box-shadow:0 0 0 5px #fff,0 9px 0 4px var(--mar)}
-.tile b{display:block;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(34px,4vw,46px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
-.tile span{display:block;margin-top:10px;font-weight:600}
-.tile small{display:block;margin-top:6px;color:#6d4a3e;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:32px;padding:0;list-style:none}
+.tile{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:22px;align-items:center;background:#fff;color:#1b0f0d;border-radius:24px;padding:24px 26px;box-shadow:0 0 0 5px #fff,0 9px 0 4px var(--mar)}
+.tile b{grid-row:span 2;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(34px,4vw,46px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.tile span{display:block;font-weight:600;align-self:end}
+.tile small{display:block;margin-top:4px;align-self:start;color:#6d4a3e;font-size:14px}
 .note{margin:30px 0 0;font-size:15px;font-weight:600;opacity:.85}
 </style>
 <section class="num band" id="numbers">
@@ -143,8 +143,8 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
 .aud h2{font-size:clamp(30px,4vw,46px)}
 .aud .lede{margin:18px 0 0;max-width:34em}
 .facts{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
-.facts li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:14px;align-items:baseline}
-.facts b{min-width:max-content;font-family:Unbounded,sans-serif;font-weight:800;font-size:26px;color:var(--or);white-space:nowrap}
+.facts li{display:flex;flex-direction:column;gap:2px}
+.facts b{font-family:Unbounded,sans-serif;font-weight:800;font-size:26px;color:var(--or);white-space:nowrap}
 .tbl{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(16px,2.4vw,26px)}
 .tbl table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .tbl th,.tbl td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -155,7 +155,8 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
 .tbl .hi{font-weight:800;color:var(--ink)}
 .tbl p{margin:12px 0 0;font-size:14px;color:var(--soft)}
 @media(max-width:820px){.aud .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.facts li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:760px){.tiles{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.tile{grid-template-columns:minmax(0,1fr)}.tile b{grid-row:auto;margin-bottom:8px}}
 @media(max-width:420px){.tbl th,.tbl td{padding:8px 4px;font-size:14px}}
 </style>
 <section class="aud band" id="audience">
