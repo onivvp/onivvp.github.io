@@ -38,6 +38,13 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
 .garland .gl:nth-child(3n){animation-delay:-.9s}.garland .gl:nth-child(3n+1){animation-delay:-1.7s}
 @keyframes tw{0%,100%{opacity:.2}50%{opacity:.85}}
 .flk{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.js-motion .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js-motion .rv.in{opacity:1;transform:none}
+.snowfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.js-motion .sticker{animation:pop .9s cubic-bezier(.3,1.6,.5,1) both .15s}
+@keyframes pop{from{transform:scale(.6) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+.sticker{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.sticker:hover{transform:rotate(-5deg) scale(1.04)}
+.btn.main{position:relative;overflow:hidden}.btn.main::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .7s ease}.btn.main:hover::after{left:130%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -70,7 +77,7 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
 </header>
 
 <style>
-.cover{height:clamp(170px,28vw,380px);background:var(--or) url(assets/cover-ny.webp) center 42%/cover no-repeat}
+.cover{position:relative;height:clamp(170px,28vw,380px);background:var(--or) url(assets/cover-ny.webp) center 42%/cover no-repeat}
 .hero{position:relative;padding-bottom:clamp(36px,5vw,64px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
 .who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:end;margin-top:18px}
@@ -93,7 +100,7 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
 @media(max-width:480px){.who{grid-template-columns:minmax(0,1fr)}.ctas .btn{flex:1 1 100%;justify-content:center}}
 </style>
 <section class="hero" id="top">
-  <div class="cover" role="img" aria-label="Новогодняя обложка канала Onicus: оранжевый фон с нарисованными предметами, гирляндами, ёлкой и снежинками"></div>
+  <div class="cover" role="img" aria-label="Новогодняя обложка канала Onicus: оранжевый фон с нарисованными предметами, гирляндами, ёлкой и снежинками"><canvas class="snowfx" aria-hidden="true"></canvas></div>
   <div class="wrap">
     <div>
       <div class="who">
@@ -130,6 +137,7 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
 @media(max-width:700px){.num .snow{display:none}}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:32px;padding:0;list-style:none}
 .tile{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:22px;align-items:center;background:#fff;color:#1b0f0d;border-radius:24px;padding:24px 26px;box-shadow:0 0 0 5px #fff,0 9px 0 4px var(--mar)}
+.tile{transition:transform .3s ease,box-shadow .3s ease}.tile:hover{transform:translateY(-6px);box-shadow:0 0 0 5px #fff,0 15px 0 4px var(--mar)}
 .tile b{grid-row:span 2;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(34px,4vw,46px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
 .tile span{display:block;font-weight:600;align-self:end}
 .tile small{display:block;margin-top:4px;align-self:start;color:#6d4a3e;font-size:14px}
@@ -316,6 +324,43 @@ function draw(el){
 const gs=[...document.querySelectorAll('.garland')];
 const garRO=new ResizeObserver(es=>es.forEach(e=>draw(e.target)));
 gs.forEach(g=>{draw(g);garRO.observe(g)});
+}
+</script>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce&&'IntersectionObserver' in window){
+  document.documentElement.classList.add('js-motion');
+  const targets=document.querySelectorAll('.tile,.cards li,.path li,.facts li,.tbl,.big,.contact .wrap,.band h2,.lede,.about p,.fmt .intro,.note');
+  targets.forEach(el=>{el.classList.add('rv');const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));el.style.transitionDelay=(Math.min(sib.indexOf(el),5)*90)+'ms'});
+  const fmt=(v,dec)=>dec?v.toFixed(dec).replace('.',','):Math.round(v).toLocaleString('ru-RU');
+  const counters=[];
+  document.querySelectorAll('.tile b,.big .n,.facts b').forEach(el=>{
+    const node=[...el.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());
+    if(!node)return;const m=node.textContent.match(/^\s*(\d+(?:,\d+)?)(.*)$/s);
+    if(!m||/\d/.test(m[2]))return;
+    const dec=(m[1].split(',')[1]||'').length,to=parseFloat(m[1].replace(',','.'));
+    counters.push({el,node,to,dec,rest:m[2]});el.dataset.cnt=counters.length-1;
+  });
+  const run=c=>{if(c.done)return;c.done=1;const t0=performance.now(),D=1500;
+    const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);c.node.textContent=fmt(c.to*e,c.dec)+c.rest;if(k<1)requestAnimationFrame(step)};
+    c.node.textContent=fmt(0,c.dec)+c.rest;requestAnimationFrame(step)};
+  const revealIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+    e.target.querySelectorAll('[data-cnt]').forEach(b=>run(counters[b.dataset.cnt]));
+    if(e.target.dataset.cnt)run(counters[e.target.dataset.cnt]);revealIO.unobserve(e.target)}),{threshold:.15,rootMargin:'0px 0px -5% 0px'});
+  targets.forEach(el=>revealIO.observe(el));
+  setTimeout(()=>targets.forEach(el=>el.classList.add('in')),6000);
+  const cv=document.querySelector('.snowfx');
+  if(cv){const ctx=cv.getContext('2d');let W=0,H=0,dpr=1,on=true,flakes=[];
+    const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+      const n=Math.round(W/14);flakes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,v:.25+Math.random()*.7,d:Math.random()*6.28}))};
+    const tick=()=>{if(!on)return;ctx.clearRect(0,0,W,H);ctx.fillStyle='rgba(255,255,255,.85)';
+      for(const f of flakes){f.y+=f.v;f.d+=.01;f.x+=Math.sin(f.d)*.35;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill()}
+      requestAnimationFrame(tick)};
+    const snowRO=new ResizeObserver(size);snowRO.observe(cv);size();
+    const snowIO=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!on){on=true;requestAnimationFrame(tick)}on=v});snowIO.observe(cv);
+    requestAnimationFrame(tick);}
+}
 }
 </script>
 </body>
