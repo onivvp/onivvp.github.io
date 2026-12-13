@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+fAniN5WSZ9f2UcLHdPNvqdnNyRpFoyiCvrOHUCg5Zg='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-r0Gfv4OxWoqRQ+I3oaoTix+WwW0vBeSLxYp5NUup1jg='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Палм-Сити</title>
@@ -37,7 +37,23 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <div class="bar"><h1>Палм<span>-</span>Сити</h1><div class="st"><div>в городе<b class="t" id="clk">--:--</b></div><div>жителей<b id="pop">0</b></div><div>казна<b id="cash" style="color:#ffd34d">$0</b></div></div></div>
   <form id="f"><input id="q" list="nicks" placeholder="Найди свой ник" autocomplete="off" spellcheck="false" maxlength="40" aria-label="Ник"><datalist id="nicks"></datalist><button>Найти</button></form>
   <div id="msg"></div>
+  <div class="row2"><div id="party"></div><button id="wbtn" type="button">Что строим</button></div>
 </header>
+<style>
+.row2{display:flex;gap:8px;align-items:stretch}
+#party{flex:1;background:var(--panel);border:2px solid #ffd34d;border-radius:14px;padding:6px 12px;font-size:13px;font-weight:700;color:#ffd34d;display:flex;align-items:center;line-height:1.25}
+#wbtn{height:auto;min-height:44px;font-size:14px;padding:0 14px;background:#33c9c0}
+#wish{position:fixed;left:50%;bottom:18px;transform:translate(-50%,170%);width:min(440px,calc(100% - 24px));max-height:70vh;overflow:auto;background:var(--panel);border:3px solid #33c9c0;border-radius:22px;padding:16px 18px;z-index:4;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#wish.on{transform:translate(-50%,0)}
+#wish h2{margin:0 34px 4px 0;font-size:21px;line-height:1.15;color:#9fe3d0}
+#wish p{margin:0 0 8px;font-size:14px;color:#cfd4e0}
+.it{padding:9px 0;border-top:1px solid rgba(255,255,255,.12)}
+.it div{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px}
+.it i{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:6px;overflow:hidden}
+.it i b{display:block;height:100%;background:#5fe08a}
+#wx{position:absolute;top:8px;right:8px;height:40px;width:40px;padding:0;background:transparent;font-size:24px}
+</style>
+<div id="wish" role="dialog" aria-label="Что строим"><button id="wx" aria-label="Закрыть">×</button><h2>Что можно построить</h2><p id="wd"></p><div id="wl"></div></div>
 <style>
 #card{position:fixed;left:50%;bottom:18px;transform:translate(-50%,160%);width:min(440px,calc(100% - 24px));background:var(--panel);border:3px solid var(--teal);border-radius:22px;padding:14px 18px 16px;z-index:3;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
 #card.on{transform:translate(-50%,0)}
@@ -65,6 +81,13 @@ const REAL = [
  ["pouve3","TikTok"],["popov.alexandr2","TikTok"],["ion.ursu7074","TikTok"],["ciumac.denis","TikTok"],["onikusss","TikTok"],
  ["foreveryoung9063","TikTok"],["shshhssjajkaka","TikTok"],["kameni6877","TikTok"],["vikitol","TikTok"],["shepa614","TikTok"],["lilu.li0","TikTok"],["diabldjp1ax","TikTok"],["vladislavrotari21","TikTok"],["huter841","TikTok"],["valera_tt_1337","TikTok"],["krasnyak678","TikTok"],["xye3534","TikTok"],["blabibudl","TikTok"],["wriilg","TikTok"],["msnair134","TikTok"],["rod02965a7g","TikTok"],["vvvvvvg65","TikTok"],["zookser","TikTok"],["waka010107","TikTok"],["yowka46","TikTok"],["bmw7e38hybrid","TikTok"],["perdak_69","TikTok"],["dy2nv6vr9f5d","TikTok"],["evil.yarick","TikTok"],["yarayara6724","TikTok"],["ashalet86","TikTok"],["narezka057","TikTok"],["em..nkm","TikTok"],["slavik215154","TikTok"],[".grande8","TikTok"],["maksimko469","TikTok"],["tyeldkmd","TikTok"],["azizibragimov51","TikTok"],["lilozikvert","TikTok"],["sidir992","TikTok"],["nagato.uzumaki.denis","TikTok"],["macho19620","TikTok"],["vinorin25","TikTok"],["danil2014_56","TikTok"],["skhalyakhojjr","TikTok"]];
 // ===== экономика серии =====
+// ===== что построено и что можно построить (меняется по итогам голосований) =====
+const CITY={
+  built:[{ty:"motel",gy:-7.2,w:1.9,d:3.4,h:72,name:"отель «Фламинго»",pal:0},{ty:"house",gy:-2.9,w:1.6,d:1.7,h:50,name:"вилла «Ракушка»",pal:1}],
+  lots:[0.4,3.6,6.8],
+  wish:[["Ёлка и гирлянды к Новому году",250],["Пляжный бар",350],["Асфальт на набережной",400],["Салют на Новый год",500],["Пирс для рыбаков",600],["Новый отель на 20 жителей",1500],["Полицейский участок — меньше ограблений",2000],["Ночной клуб",3000]],
+  party:Date.parse("2027-01-01T00:00:00+03:00")};
+const CROSS=[-5.2,5.0],BACKX=-0.6;
 const ECON={start:Date.parse("2026-12-13T18:00:00+02:00"),perSub:10,bonus:0,spent:0,robEvery:90*60e3,robLoss:20};
 
 const cv=document.getElementById('c'),x=cv.getContext('2d');
@@ -89,30 +112,24 @@ const story=n=>STORY.get(n)||"";
 // ===== город =====
 const PAL=[["#f7a1c4","#33c9c0"],["#9fe3d0","#ff6fa8"],["#ffd27a","#ff5fa2"],["#b9b2ff","#ffd34d"],["#ffb48a","#33c9c0"],["#8fd8ff","#ff5fa2"],["#f7c6ff","#3ec6d8"],["#fff1c9","#ff7a5c"],["#c8f0a0","#9b7bff"]];
 const NAMES=["Фламинго","Коралл","Сансет","Марлин","Пеликан","Лагуна","Бриз","Ривьера","Нептун","Ракушка","Пальмира","Барракуда","Майами-Бэй","Лазурь","Корсар","Медуза","Колибри","Тортуга","Атолл","Бали"];
-let people=[],houses=[],site=null;
+let people=[],houses=[];
+let tents=[],lots=[],GAPS=[];
 function build(list){
-  const r=R(11);houses=[];let need=list.length,row=0,gy=-12,i=0;
-  const frontGX=[2.0,-2.6,-7.2,-11.8,-16.4,-21];
-  while(need>0||houses.length<3){
-    const ty=pick(["deco","tower","motel","deco","house","tower","motel"],Math.floor(r()*7));
-    let w,d,h;
-    if(ty=="tower"){w=1.5+r()*.6;d=1.5+r()*.6;h=200+r()*120}
-    else if(ty=="motel"){w=1.7+r()*.5;d=3+r()*1.2;h=55+r()*35}
-    else if(ty=="house"){w=1.4+r()*.4;d=1.5+r()*.5;h=45+r()*15}
-    else{w=2+r()*.9;d=2+r()*.9;h=110+r()*90}
-    if(gy+d>13){row++;gy=-12}
-    const p=PAL[(i*5+row)%PAL.length],gx=frontGX[row]-w;
-    const cap=Math.max(3,Math.round(w*d*h/45));
-    houses.push({ty,gx,gy,w,d,h,col:p[0],trim:p[1],name:(ty=="house"?"вилла ":"отель ")+"«"+NAMES[i%NAMES.length]+(i>=NAMES.length?" "+(1+Math.floor(i/NAMES.length)):"")+"»",cap,occ:0,pool:ty=="motel"&&r()<.7,sign:ty=="deco"&&r()<.8,seed:Math.floor(r()*1e9)});
-    need-=cap;gy+=d+.7+r()*.6;i++}
-  if(gy+2.4>13){row++;gy=-12}
-  site={gx:frontGX[row]-2.4,gy,w:2.4,d:2.4};
-  let hi=0;people=list.map(([n,pl])=>{while(houses[hi].occ>=houses[hi].cap)hi++;const ho=houses[hi];ho.occ++;const h=H32(n);
-    const z=h%20,zone=z<7?2.2:z<12?4.25:z<16?5.2+(h%7)*.2:-1.5-(h%5)*.15,rest=(h>>>9)%3==0;
-    return {n,pl,ho,apt:ho.occ,h,zone,rest,base:ho.gy+ho.d/2+((h>>>4)%5-2)*.6,amp:1+(h%6)*.5,sp:.12+(h%9)*.03,ph:(h%1000)/50}});
+  houses=CITY.built.map((b,i)=>{const p=PAL[b.pal%PAL.length];return {...b,gx:2.0-b.w,col:p[0],trim:p[1],cap:Math.max(3,Math.round(b.w*b.d*b.h/45)),occ:0,pool:b.ty=="motel",sign:b.ty=="deco",seed:H32(b.name)}});
+  lots=CITY.lots.map(gy=>({gx:2.0-2.4,gy,w:2.4,d:2.4}));
+  {const iv=houses.map(h=>[h.gy,h.gy+h.d]).sort((a,b)=>a[0]-b[0]);GAPS=[iv[0][0]-.8];for(let k=0;k<iv.length;k++){const e=iv[k][1],nx=k+1<iv.length?iv[k+1][0]:99;if(nx-e>.6)GAPS.push(Math.min(e+.5,(e+nx)/2))}}
+  const slots=[];for(let gx=-1.4;gx>-7;gx-=1.15)for(let gy=-12;gy<14;gy+=1.15){if(gx<-3.9&&gy>4)continue;slots.push([gx,gy])}
+  slots.sort((a,b)=>Math.abs(b[0])-Math.abs(a[0])||0).reverse();tents=[];
+  let hi=0,tn=0;
+  people=list.map(([n,pl])=>{while(hi<houses.length&&houses[hi].occ>=houses[hi].cap)hi++;let ho;
+    if(hi<houses.length){ho=houses[hi]}else{if(!tents.length||tents[tents.length-1].occ>=2){const sl=slots[tents.length%slots.length];tents.push({gx:sl[0],gy:sl[1],w:.8,d:.8,h:30,name:"палатка №"+(tents.length+1),tent:true,occ:0,cap:2,col:["#ff8a4c","#3ec6d8","#ffd34d","#9b7bff","#5bd18b","#ff6fa8"][tents.length%6]})}ho=tents[tents.length-1]}
+    ho.occ++;const h=H32(n);
+    const z=h%20,zone=z<7?2.2:z<12?4.25:z<16?5.2+(h%7)*.2:BACKX,rest=(h>>>9)%3==0;
+    return {n,pl,ho,apt:ho.occ,h,zone,rest,base:Math.max(-14,Math.min(16,ho.gy+ho.d/2+((h>>>4)%5-2)*.6)),amp:1+(h%6)*.5,sp:.12+(h%9)*.03,ph:(h%1000)/50,onmap:false}});
   assignStories(list);document.getElementById('pop').textContent=list.length;
   {const dl=document.getElementById('nicks');dl.replaceChildren(...list.slice(0,2000).map(r=>{const o=document.createElement('option');o.value=r[0];return o}))}
 }
+const door=p=>p.ho.tent?[p.ho.gx+.55,p.ho.gy+.4]:[p.ho.gx+p.ho.w+.18,p.ho.gy+p.ho.d/2];
 build(REAL);
 
 const r0=R(7);
@@ -154,7 +171,8 @@ function ground(t){
   x.lineWidth=3;for(const [gx,gy,f] of TUFT){const [X,Y]=iso(gx,gy);if(f){x.fillStyle=f;x.beginPath();x.arc(X,Y,4,0,7);x.fill()}else{x.strokeStyle="#6fa448";x.beginPath();for(const d of[-5,0,5]){x.moveTo(X,Y);x.lineTo(X+d*1.4,Y-10+Math.abs(d))}x.stroke()}}
   x.lineCap="round";x.strokeStyle="rgba(120,85,50,.28)";x.lineWidth=12;x.beginPath();for(const g of[2.85,3.55]){x.moveTo(...iso(g,VGY0));x.lineTo(...iso(g,VGY1))}x.stroke();
   for(const [gx,gy,r,c] of DIRT)if(gy>VGY0&&gy<VGY1){const [X,Y]=iso(gx,gy);x.fillStyle=c;x.beginPath();x.ellipse(X,Y,r,r*.45,0,0,7);x.fill()}
-  if(site)P([iso(site.gx,site.gy),iso(site.gx+site.w,site.gy),iso(site.gx+site.w,site.gy+site.d),iso(site.gx,site.gy+site.d)],"#c9a878");
+  for(const o of lots)P([iso(o.gx,o.gy),iso(o.gx+o.w,o.gy),iso(o.gx+o.w,o.gy+o.d),iso(o.gx,o.gy+o.d)],"#c9a878");
+  for(const c of CROSS){for(let k=0;k<6;k++){const g0=2.5+k*.25;P([iso(g0,c-.35),iso(g0+.14,c-.35),iso(g0+.14,c+.35),iso(g0,c+.35)],"rgba(255,255,255,.85)")}}
   for(const h of houses){P([iso(h.gx-.25,h.gy-.25),iso(h.gx+h.w+.25,h.gy-.25),iso(h.gx+h.w+.25,h.gy+h.d+.25),iso(h.gx-.25,h.gy+h.d+.25)],"#d9d2c3");P([iso(h.gx+h.w,h.gy),iso(h.gx+h.w+.9,h.gy+.3),iso(h.gx+h.w+.9,h.gy+h.d+.3),iso(h.gx+h.w,h.gy+h.d)],"rgba(0,0,0,.13)")}
 }
 function prism(gx,gy,w,d,h,z0,top,l,r){const Q=(a,b,z)=>iso(a,b,z);
@@ -201,9 +219,13 @@ function citySign(){const word="ПАЛМ-СИТИ",gx=9.1,g0=-3.2,step=.52;
   P([iso(gx,g0-.35,34),iso(gx,g0+step*word.length-.1,34),iso(gx,g0+step*word.length-.1,40),iso(gx,g0-.35,40)],"#7a5434");
   for(let i=0;i<word.length;i++){const [X,Y]=iso(gx,g0+(word.length-1-i)*step,40);x.save();x.translate(X,Y);x.transform(1,-.5,0,1,0,0);x.font="800 50px Rubik,sans-serif";x.textAlign="center";
     x.lineWidth=10;x.strokeStyle="#1d2130";x.strokeText(word[i],0,0);x.fillStyle=i<4?"#ff5fa2":i==4?"#ffffff":"#33c9c0";x.fillText(word[i],0,0);x.restore()}}
+function tent(o,night){const {gx,gy,col}=o,A=iso(gx,gy),B=iso(gx+.8,gy),C=iso(gx+.8,gy+.8),D=iso(gx,gy+.8),T1=iso(gx+.4,gy,34),T2=iso(gx+.4,gy+.8,34);
+  P([iso(gx-.05,gy+.85),iso(gx+.95,gy+.85),iso(gx+.95,gy-.05)],"rgba(0,0,0,.14)");P([A,D,T2,T1],shade(col,.8));P([B,C,T2,T1],shade(col,1));P([D,C,T2],shade(col,.65));
+  const [X,Y]=iso(gx+.4,gy+.8,0);x.fillStyle="rgba(30,30,30,.55)";x.beginPath();x.moveTo(X,Y-24);x.lineTo(X+7,Y-3);x.lineTo(X-9,Y-1);x.closePath();x.fill();
+  if(night>.3&&(H32(o.name)%3==0)){LIT.push([[X-3,Y-14],[X+4,Y-14],[X+4,Y-5],[X-3,Y-5]]);GLOW.push([X,Y-10,40,"#ffb36b"])}}
 function lot(o){
   const [X,Y]=iso(o.gx+o.w/2,o.gy+o.d/2);for(const [dx,dy] of[[-50,10],[40,-12],[0,24]]){x.fillStyle="#ff7a2f";x.beginPath();x.moveTo(X+dx,Y+dy-26);x.lineTo(X+dx+10,Y+dy);x.lineTo(X+dx-10,Y+dy);x.closePath();x.fill()}
-  LABS.push([0,"Стройка: ждём новых жителей",X,Y-36,"#ffd34d","#1d2130",15])}
+  LABS.push([0,"Участок: строим по голосованию",X,Y-36,"#ffd34d","#1d2130",15])}
 function palm(p,t){const [X,Y]=iso(p.gx,p.gy);const s=p.ht/170;
   x.fillStyle="rgba(0,0,0,.16)";x.beginPath();x.ellipse(X+30*s,Y,48*s+10,16*s+4,0,0,7);x.fill();
   const sw=Math.sin(t*1.2+p.ph)*4,tx=X+p.lean+sw,ty=Y-p.ht;x.lineCap="round";
@@ -291,12 +313,29 @@ function outside(p,hr){const day=hr>=8&&hr<22?(hr>=11&&hr<20?.55:.4):.12;const s
 const pos=(p,tm)=>{const s=Math.sin(tm*p.sp+p.ph);p.dir=Math.cos(tm*p.sp+p.ph)>0?1:-1;return [p.zone,p.base+s*p.amp]};
 
 // ===== машины =====
-let cars=[],nextCar=0;
-function stepCars(dt,now){if(now>nextCar){const dir=Math.random()<.5?1:-1;cars.push({gx:dir>0?2.65:3.35,gy:dir>0?-68:68,dir,v:(3+Math.random()*2.5)*dir,col:CARC[Math.floor(Math.random()*CARC.length)],ty:["sedan","sedan","taxi","conv","van","sport"][Math.floor(Math.random()*6)]});nextCar=now+1500+Math.random()*4000}
-  for(const c of cars)c.gy+=c.v*dt;cars=cars.filter(c=>Math.abs(c.gy)<70)}
+let cars=[],nextCar=0,BLOCK=[];
+function stepCars(dt,now){
+  if(now>nextCar){const dir=Math.random()<.5?1:-1,sy=dir>0?-68:68;if(!cars.some(c=>c.dir===dir&&Math.abs(c.gy-sy)<4)){const v0=3+Math.random()*2.5;cars.push({gx:dir>0?2.65:3.35,gy:sy,dir,v0,s:v0,col:CARC[Math.floor(Math.random()*CARC.length)],ty:["sedan","sedan","taxi","conv","van","sport"][Math.floor(Math.random()*6)]})}nextCar=now+1800+Math.random()*4500}
+  for(const c of cars){let g=99;
+    for(const o of cars)if(o!==c&&o.dir===c.dir){const d=(o.gy-c.gy)*c.dir;if(d>0)g=Math.min(g,d-1.5)}
+    for(const cw of BLOCK){const d=(cw-c.gy)*c.dir;if(d>.5&&d<5)g=Math.min(g,d-1.1)}
+    const want=g<.25?0:Math.min(c.v0,g*1.8);c.s+=Math.max(-7*dt,Math.min(3*dt,want-c.s));if(c.s<0)c.s=0;c.gy+=c.s*c.dir*dt}
+  cars=cars.filter(c=>Math.abs(c.gy)<70)}
+// ===== ходьба по маршруту: через проходы между домами и по переходам =====
+const zoneOf=g=>g<1.95?0:g<2.45?1:g<3.95?2:3;
+const nearest=(a,v)=>a.reduce((b,c)=>Math.abs(c-v)<Math.abs(b-v)?c:b,a[0]);
+function waypoint(cx,cy,tx,ty){const zc=zoneOf(cx),zt=zoneOf(tx);if(zc===zt)return [tx,ty];
+  if(zc===0){const g=nearest(GAPS,ty);if(Math.abs(cy-g)>.12)return [Math.min(cx,BACKX),g];return [2.2,g]}
+  if(zc===2)return [zt===3?4.25:2.2,cy];
+  const c=nearest(CROSS,(cy+ty)/2);
+  if(zt===0){if(zc===3){if(Math.abs(cy-c)>.12)return [4.25,c];return [2.2,c]}const g=nearest(GAPS,cy);if(Math.abs(cy-g)>.12)return [2.2,g];return [BACKX,g]}
+  if(zc===1){if(Math.abs(cy-c)>.12)return [2.2,c];return [4.25,c]}
+  if(Math.abs(cy-c)>.12)return [4.25,c];return [2.2,c]}
+function walkTo(p,tx,ty,dt,spd){let left=spd*dt;for(let k=0;k<4&&left>0;k++){const [wx,wy]=waypoint(p.cx,p.cy,tx,ty),dx=wx-p.cx,dy=wy-p.cy,d=Math.hypot(dx,dy);
+    if(d<=left){p.cx=wx;p.cy=wy;left-=d;if(wx===tx&&wy===ty)return true}else{p.cx+=dx/d*left;p.cy+=dy/d*left;if(Math.abs(dy)>.01)p.dir=dy<0?1:-1;return false}}return false}
 
 // ===== камера и кадр =====
-let W,Hh,dpr,cam={x:iso(3,0)[0],y:iso(3,0)[1]},zoom=.6,fly=null,sel=null,drag=null,last=0;
+let firstFrame=true,W,Hh,dpr,cam={x:iso(3,0)[0],y:iso(3,0)[1]},zoom=.6,fly=null,sel=null,drag=null,last=0;
 function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;Hh=cv.clientHeight;cv.width=W*dpr;cv.height=Hh*dpr}
 addEventListener('resize',size);size();
 const clk=document.getElementById('clk'),robMsg=document.getElementById('rob'),cashEl=document.getElementById('cash');
@@ -305,7 +344,7 @@ function frame(now){const t=now/1000,dt=Math.min(.05,(now-(last||now))/1000);las
   clk.textContent=`${String(Math.floor(hr)).padStart(2,"0")}:${String(Math.floor(hr%1*60)).padStart(2,"0")}`;
   stepCars(dt,now);
   if(fly){const k=Math.min(1,(now-fly.t0)/900),e=k<.5?2*k*k:1-(-2*k+2)**2/2;cam.x=fly.a.x+(fly.b.x-fly.a.x)*e;cam.y=fly.a.y+(fly.b.y-fly.a.y)*e;zoom=fly.za+(fly.zb-fly.za)*e;if(k>=1)fly=null}
-  if(sel&&!fly&&!drag&&sel.out){const [gx,gy]=pos(sel,t),[X,Y]=iso(gx,gy);cam.x+=(X-cam.x)*.08;cam.y+=(Y-40-cam.y)*.08}
+  if(sel&&!fly&&!drag&&sel.out&&sel.cx!=null){const [X,Y]=iso(sel.cx,sel.cy);cam.x+=(X-cam.x)*.08;cam.y+=(Y-40-cam.y)*.08}
   x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);
   x.setTransform(dpr*zoom,0,0,dpr*zoom,dpr*(W/2-cam.x*zoom),dpr*(Hh/2-cam.y*zoom));
   const vx0=cam.x-W/2/zoom-200,vx1=cam.x+W/2/zoom+200,vy0=cam.y-Hh/2/zoom-200,vy1=cam.y+Hh/2/zoom+400;
@@ -321,26 +360,35 @@ function frame(now){const t=now/1000,dt=Math.min(.05,(now-(last||now))/1000);las
   for(const [gx,gy] of BENCH){const [X,Y]=iso(gx,gy);if(vis(X,Y))add(gx,gy-.45,()=>bench(gx,gy))}
   for(const l of LAMPS){const [X,Y]=iso(l[0],l[1]);if(vis(X,Y))add(l[0],l[1],()=>lamp(l[0],l[1],night))}
   for(const h of houses){const [X,Y]=iso(h.gx+h.w,h.gy+h.d);if(vis(X,Y)||vis(X,Y-h.h))add(0,0,()=>house(h,t,night,sel&&sel.ho===h&&!sel.out),[h.gx,h.gy,h.w,h.d])}
-  {const [X,Y]=iso(site.gx,site.gy);if(vis(X,Y))add(site.gx+site.w,site.gy+site.d,()=>lot(site))}
+  for(const o of lots){const [X,Y]=iso(o.gx,o.gy);if(vis(X,Y))add(o.gx+o.w,o.gy+o.d,()=>lot(o))}
+  for(const tt of tents){const [X,Y]=iso(tt.gx,tt.gy);if(vis(X,Y))add(0,0,()=>tent(tt,night),[tt.gx,tt.gy,tt.w,tt.d])}
   {const [X,Y]=iso(9.1,-1);if(vis(X,Y))add(99,0,()=>citySign())}
   for(const c of cars){const [X,Y]=iso(c.gx,c.gy);if(vis(X,Y))add(c.gx,c.gy+.3,()=>car(c,t,night))}
-  const out=[];const used=new Set(),slot=Math.floor(hr/2);
+  const out=[];const used=new Set(),slot=Math.floor(hr/2);BLOCK=[];
   const ACT=["walk","walk","walk","jog","jog","rest","rest","rest","fish","fish","gather","gather","selfie","drink","walk"];
   const takeSpot=(L,tag,h)=>{let k=h%L.length;for(let n=0;n<L.length&&used.has(tag+k);n++)k=(k+1)%L.length;if(used.has(tag+k))return null;used.add(tag+k);return L[k]};
-  for(const p of people){p.out=p===sel&&p.lock!=null?p.lock:outside(p,hr);if(!p.out)continue;
-    const ah=H32(p.n+"/a"+slot);let act=ACT[ah%ACT.length],gx,gy,mode=0,sp;
-    if(act=="rest"){const L=ah%2?LOUNGE:BENCH;sp=takeSpot(L,ah%2?"L":"B",p.h);if(sp){[gx,gy]=sp;mode=ah%2?1:2}else act="walk"}
-    if(act=="drink"){sp=takeSpot(BENCH,"B",p.h);if(sp){[gx,gy]=sp;mode=2}else act="walk"}
-    if(act=="fish"){sp=takeSpot(FISH,"F",p.h);if(sp){[gx,gy]=sp;mode=3}else act="walk"}
-    if(!mode){const tm=act=="jog"?t*3.2:act=="gather"?t*.35:t;[gx,gy]=pos(p,tm);
-      if(act=="jog")gx=(ah>>3)%2?4.25:2.2;if(act=="gather"){gx=-4.6-(p.h%30)/10;gy=6+((gy+40)%11)}if(act=="selfie"){gx=4.3;gy=p.base}}
+  for(const p of people){const want=p===sel&&p.lock!=null?p.lock:outside(p,hr);
+    let act="home",tx,ty,mode=0;
+    if(want){const ah=H32(p.n+"/a"+slot);act=ACT[ah%ACT.length];let sp;
+      if(act=="rest"){const L=ah%2?LOUNGE:BENCH;sp=takeSpot(L,ah%2?"L":"B",p.h);if(sp){[tx,ty]=sp;mode=ah%2?1:2}else act="walk"}
+      if(act=="drink"){sp=takeSpot(BENCH,"B",p.h);if(sp){[tx,ty]=sp;mode=2}else act="walk"}
+      if(act=="fish"){sp=takeSpot(FISH,"F",p.h);if(sp){[tx,ty]=sp;mode=3}else act="walk"}
+      if(!mode){const tm=act=="jog"?t*3.2:act=="gather"?t*.35:t;[tx,ty]=pos(p,tm);
+        if(act=="jog")tx=(ah>>3)%2?4.25:2.2;if(act=="gather"){tx=-4.6-(p.h%30)/10;ty=6+((ty+40)%11)}if(act=="selfie"){tx=4.3;ty=p.base}}
+      if(!p.onmap){p.onmap=true;if(firstFrame){p.cx=tx;p.cy=ty}else[p.cx,p.cy]=door(p)}}
+    else{if(!p.onmap){p.out=false;continue}[tx,ty]=door(p)}
+    const there=walkTo(p,tx,ty,dt,act=="jog"?2.6:1.15);
+    if(!want&&there){p.onmap=false;p.out=false;continue}
+    p.out=true;if(!there)mode=0;
+    const gx=p.cx,gy=p.cy;if(zoneOf(gx)>=1&&zoneOf(gx)<=3){for(const c of CROSS)if(Math.abs(gy-c)<.6&&gx>2.05&&gx<4.35)BLOCK.push(c)}
     const [X,Y]=mode==2?iso(gx+.08,gy):iso(gx,gy);p.sx=X;p.sy=Y-(mode==1?6:0);p.mode=mode;p.act=act;if(!vis(X,Y))continue;out.push(p);
-    const hi=p===sel;
+    const hi=p===sel,moving=!there||act=="walk"||act=="jog";
     if(mode==1)add(gx+.01,gy+.5,()=>lying(p,gx,gy,t));
     else if(mode==2)add(gx+.01,gy,()=>{person(p,X,Y-10,t,false,hi,1,true);if(act=="drink")extras("drink",X,Y-10,t,p.h)});
     else if(mode==3)add(gx,gy,()=>{person(p,X,Y,t,false,hi);extras("fish",X,Y,t,p.h)});
-    else{const walk=act!="selfie",bend=act=="gather"&&Math.sin(t*1.3+p.h)>.55;
-      add(gx,gy,()=>{if(bend){x.save();x.translate(X,Y);x.scale(1,.82);x.translate(-X,-Y)}person(p,X,Y,t*(act=="jog"?1.8:1),walk&&!bend,hi);if(bend)x.restore();if(act!="walk")extras(act,X,Y,t,p.h)})}}
+    else{const bend=there&&act=="gather"&&Math.sin(t*1.3+p.h)>.55,walk=moving||(act=="gather"&&!bend);
+      add(gx,gy,()=>{if(bend){x.save();x.translate(X,Y);x.scale(1,.82);x.translate(-X,-Y)}person(p,X,Y,t*(act=="jog"?1.8:1),walk&&!bend,hi);if(bend)x.restore();if(there&&act!="walk"&&act!="home")extras(act,X,Y,t,p.h)})}}
+  firstFrame=false;
   for(const [gx,gy,k] of BUSH){const [X,Y]=iso(gx,gy);if(vis(X,Y))add(gx,gy,()=>bush(gx,gy,k))}
   // ограбление
   {const nowMs=Date.now();let rb=null;for(let k=Math.max(0,Math.floor((nowMs-ECON.start)/ECON.robEvery)-1);k<=Math.floor((nowMs-ECON.start)/ECON.robEvery)+1;k++){const r=robbery(k);if(nowMs>=r.t0&&nowMs<r.t0+40e3)rb=r}
@@ -378,17 +426,17 @@ document.fonts.ready.then(()=>requestAnimationFrame(frame));
 const pts=new Map();
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag={moved:0,d0:null,z0:zoom};fly=null});
 cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const prev=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
-  if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(!drag.d0)drag.d0=d;zoom=Math.max(.15,Math.min(2.4,drag.z0*d/drag.d0));drag.moved=99;return}
+  if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(!drag.d0)drag.d0=d;zoom=Math.max(.3,Math.min(2.4,drag.z0*d/drag.d0));drag.moved=99;return}
   const dx=e.clientX-prev[0],dy=e.clientY-prev[1];drag.moved+=Math.abs(dx)+Math.abs(dy);cam.x-=dx/zoom;cam.y-=dy/zoom});
 cv.addEventListener('pointerup',e=>{pts.delete(e.pointerId);if(drag&&drag.moved<6)tap(e.clientX,e.clientY);if(!pts.size)drag=null});
 cv.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);if(!pts.size)drag=null});
-cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.15,Math.min(2.4,zoom*Math.exp(-e.deltaY*.0015)))},{passive:false});
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.3,Math.min(2.4,zoom*Math.exp(-e.deltaY*.0015)))},{passive:false});
 function tap(cx,cy){const wx=cam.x+(cx-W/2)/zoom,wy=cam.y+(cy-Hh/2)/zoom;let best=null,bd=34/Math.min(1,zoom);
   for(const p of people){if(!p.out||p.sx==null)continue;const d=Math.hypot(p.sx-wx,p.sy-28-wy);if(d<bd){bd=d;best=p}}
   if(best)choose(best);else{for(const h of houses){const [X,Y]=iso(h.gx+h.w/2,h.gy+h.d/2);if(Math.abs(wx-X)<(h.w+h.d)*30&&wy<Y+30&&wy>Y-h.h-40){showHouse(h);return}}close()}}
 const card=document.getElementById('card'),msg=document.getElementById('msg'),$=id=>document.getElementById(id);
-function choose(p){if(sel)sel.lock=null;sel=p;p.lock=p.out;const tm=performance.now()/1000;let X,Y;
-  if(p.out){[X,Y]=iso(...pos(p,tm));Y-=40}else{[X,Y]=iso(p.ho.gx+p.ho.w/2,p.ho.gy+p.ho.d/2,p.ho.h/2)}
+function choose(p){$('wish').classList.remove('on');if(sel)sel.lock=null;sel=p;p.lock=p.out;const tm=performance.now()/1000;let X,Y;
+  if(p.out){[X,Y]=iso(p.cx,p.cy);Y-=40}else{[X,Y]=iso(p.ho.gx+p.ho.w/2,p.ho.gy+p.ho.d/2,p.ho.h/2)}
   fly={a:{...cam},b:{x:X,y:Y},za:zoom,zb:Math.max(zoom,p.out?1.15:.8),t0:performance.now()};
   $('cn').textContent="@"+p.n;$('cp').textContent=`${p.pl} · ${p.ho.name}, номер ${p.apt} · ${p.out?"сейчас гуляет":"сейчас дома"}`;$('cs').textContent=story(p.n);card.classList.add('on');msg.style.display='none'}
 function showHouse(h){sel=null;$('cn').textContent=h.name[0].toUpperCase()+h.name.slice(1);$('cp').textContent=`жильцов: ${h.occ} из ${h.cap}`;
@@ -398,6 +446,11 @@ $('cx').onclick=close;
 $('f').addEventListener('submit',e=>{e.preventDefault();const raw=$('q').value.slice(0,40).trim().replace(/^@/,'').toLowerCase(),q=raw.replace(/[^\p{L}\p{N}._]/gu,'');if(!q||q!==raw){msg.textContent=q?"В нике бывают только буквы, цифры, точка и подчёркивание.":"Введи ник.";msg.style.display='block';return}
   const p=people.find(p=>p.n.toLowerCase()===q)||people.find(p=>p.n.toLowerCase().includes(q));
   if(p){choose(p);$('q').blur()}else{msg.textContent="Такого жителя пока нет. Подпишись на канал — и в следующей серии тебя заселят.";msg.style.display='block';close()}});
+$('wbtn').onclick=()=>{const cash=Math.max(0,cashNow());$('wd').textContent=`В казне $${cash.toLocaleString('ru-RU')}. Каждый житель приносит $${ECON.perSub}. Что строить, решаем голосованием в комментариях под последним роликом.`;
+  $('wl').replaceChildren(...CITY.wish.map(([n,c])=>{const d=document.createElement('div');d.className='it';const a=document.createElement('div'),s1=document.createElement('span'),s2=document.createElement('span');s1.textContent=n;s2.textContent='$'+c.toLocaleString('ru-RU');a.append(s1,s2);const i=document.createElement('i'),b=document.createElement('b');b.style.width=Math.min(100,cash/c*100)+'%';i.append(b);d.append(a,i);return d}));
+  close();$('wish').classList.add('on')};
+$('wx').onclick=()=>$('wish').classList.remove('on');
+{const el=$('party');const tick=()=>{const ms=CITY.party-Date.now();if(ms>0){const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s2=Math.floor(ms/1e3)%60;el.textContent=`До новогодней тусовки: ${d} д ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s2).padStart(2,'0')}`}else if(ms>-36e5*3)el.textContent='Новогодняя тусовка идёт!';else el.textContent='С Новым годом, Палм-Сити!'};tick();setInterval(tick,1000)}
 if(location.protocol==='file:')window.PC={rob:()=>{robLocal={t0:Date.now(),h:H32('x'+Date.now())}},dbg:()=>sel?{n:sel.n,out:sel.out,sx:sel.sx,sy:sel.sy,cam,zoom,fly:!!fly}:null,setHour:h=>{hourOverride=h},find:n=>{$('q').value=n;$('f').requestSubmit()}};
 }
 </script>
