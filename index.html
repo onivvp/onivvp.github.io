@@ -139,7 +139,7 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:32px;padding:0;list-style:none}
 .tile{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:22px;align-items:center;background:#fff;color:#1b0f0d;border-radius:24px;padding:24px 26px;box-shadow:0 0 0 5px #fff,0 9px 0 4px var(--mar)}
 .tile{transition:transform .3s ease,box-shadow .3s ease}.tile:hover{transform:translateY(-6px);box-shadow:0 0 0 5px #fff,0 15px 0 4px var(--mar)}
-.tile b{grid-row:span 2;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(34px,4vw,46px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.tile b{grid-row:span 2;font-variant-numeric:tabular-nums;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(34px,4vw,46px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
 .tile span{display:block;font-weight:600;align-self:end}
 .tile small{display:block;margin-top:4px;align-self:start;color:#6d4a3e;font-size:14px}
 .note{margin:30px 0 0;font-size:15px;font-weight:600;opacity:.85}
@@ -163,7 +163,7 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
 .aud .lede{margin:18px 0 0;max-width:34em}
 .facts{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
 .facts li{display:flex;flex-direction:column;gap:2px}
-.facts b{font-family:Unbounded,sans-serif;font-weight:800;font-size:26px;color:var(--or);white-space:nowrap}
+.facts b{font-variant-numeric:tabular-nums;font-family:Unbounded,sans-serif;font-weight:800;font-size:26px;color:var(--or);white-space:nowrap}
 .tbl{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(16px,2.4vw,26px)}
 .tbl table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .tbl th,.tbl td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -361,9 +361,15 @@ if(!reduce&&'IntersectionObserver' in window){
     const dec=(m[1].split(',')[1]||'').length,to=parseFloat(m[1].replace(',','.'));
     counters.push({el,node,to,dec,rest:m[2]});el.dataset.cnt=counters.length-1;
   });
-  const run=c=>{if(c.done)return;c.done=1;const t0=performance.now(),D=1500;
-    const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);c.node.textContent=fmt(c.to*e,c.dec)+c.rest;if(k<1)requestAnimationFrame(step)};
-    c.node.textContent=fmt(0,c.dec)+c.rest;requestAnimationFrame(step)};
+  // числа запускаются по очереди, а ширина блока фиксируется заранее, чтобы карточки не прыгали
+  let slot=0;
+  const run=c=>{if(c.done)return;c.done=1;
+    c.el.style.minWidth=Math.ceil(c.el.getBoundingClientRect().width)+'px';
+    const now=performance.now(),t0=Math.max(now,slot)+120,D=1400;slot=t0+350;
+    c.node.textContent=fmt(0,c.dec)+c.rest;
+    const step=t=>{if(t<t0){requestAnimationFrame(step);return}
+      const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);c.node.textContent=fmt(c.to*e,c.dec)+c.rest;if(k<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step)};
   const revealIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
     e.target.querySelectorAll('[data-cnt]').forEach(b=>run(counters[b.dataset.cnt]));
     if(e.target.dataset.cnt)run(counters[e.target.dataset.cnt]);revealIO.unobserve(e.target)}),{threshold:.15,rootMargin:'0px 0px -5% 0px'});
