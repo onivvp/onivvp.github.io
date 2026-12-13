@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jkA9rhN725nmhGoLQRPA2v4hWZfLYC4xkQhgDB9rZ8A='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-s5fZzP2uKNJaz/zJ2LSGFp2DkEOx7vknnoApn8mFTas='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Палм-Сити</title>
@@ -158,7 +158,7 @@ let robLocal=null;
 function stolen(now){let n=0;for(let k=0;;k++){const r=robbery(k);if(r.t0>now)break;n++}return n*robLoss()}
 const income=()=>people.length*ECON.RATES.sub+ECON.likes*ECON.RATES.like+ECON.sends*ECON.RATES.send+ECON.reposts*ECON.RATES.repost+ECON.comments*ECON.RATES.comment+ECON.bonus;
 const robLoss=()=>Math.max(50,Math.round(income()*.03/10)*10);
-const cashNow=()=>income()-ECON.spent-stolen(Date.now());
+const cashNow=()=>income()-ECON.spent-stolen(Date.now())-(robLocal&&Date.now()>=robLocal.t0+1500?robLoss():0);
 const gameHour=()=>((Date.now()/75e3+10)%24+24)%24;
 function mskHour(now){if(hourOverride!=null)return hourOverride;return fast?(fastBase+(now-fastStart)/2500)%24:gameHour()}
 function light(hr){ // 1 = день, 0 = ночь; warm = закат/рассвет
@@ -207,7 +207,7 @@ function windows(o,gx,gy,w,d,h,night){
   for(let k=0;k<6;k++){const a=u0-.06+k*(u1-u0+.12)/6,b=a+(u1-u0+.12)/6;P([F(a,36),F(b,36),F(b,30),F(a,30)],k%2?"#ffffff":o.trim)}
   for(const u of[u0-.1,u1+.1]){const [X,Y]=F(u,0);x.fillStyle="#b5653a";rr(X-6,Y-12,12,12,3);x.fill();x.fillStyle="#4caf50";x.beginPath();x.arc(X,Y-15,8,0,7);x.fill()}
 }
-function house(o,t,night,hi){const {gx,gy,w,d,h,col,trim,ty}=o;
+function house(o,t,night,hi){let {gx,gy,w,d,h,col,trim,ty}=o;const G=o.grow!=null&&o.grow<1;if(G){h=Math.max(6,h*o.grow)}
   prism(gx,gy,w,d,h,0,shade(col,1.04),shade(col,.93),shade(col,.78));
   windows(o,gx,gy,w,d,h,night);
   if(ty=="house"){const A=iso(gx,gy,h),B=iso(gx+w,gy,h),C=iso(gx+w,gy+d,h),D=iso(gx,gy+d,h),m1=iso(gx+w/2,gy,h+38),m2=iso(gx+w/2,gy+d,h+38);
@@ -220,6 +220,12 @@ function house(o,t,night,hi){const {gx,gy,w,d,h,col,trim,ty}=o;
     if(ty=="motel"){for(let i=0;i<3;i++){const [X,Y]=iso(gx+.4+i*.5,gy+.3,h);x.fillStyle="#cfd3d8";x.fillRect(X-8,Y-12,16,12)}}
     if(o.sign){const [X,Y]=iso(gx+w,gy+d*.15,h*.55);x.save();x.translate(X,Y);x.transform(1,.5,0,1,0,0);x.fillStyle="#1d2130";rr(-6,-78,22,128,5);x.fill();x.fillStyle=trim;x.font="700 16px Rubik,sans-serif";x.textAlign="center";for(let k=0;k<5;k++)x.fillText("ОТЕЛЬ"[k],5,-58+k*24);x.restore();if(night>0)GLOW.push([X+5,Y-15,60,trim])}
   }
+  if(G){x.strokeStyle="rgba(150,110,60,.95)";x.lineWidth=2;x.beginPath();const H2=o.h*Math.min(1,o.grow+.15);
+    for(const [a,b] of[[gx+w+.12,gy-.1],[gx+w+.12,gy+d+.1],[gx-.1,gy+d+.12],[gx+w+.12,gy+d/2],[gx+w/2,gy+d+.12]]){const [X0,Y0]=iso(a,b,0),[X1,Y1]=iso(a,b,H2);x.moveTo(X0,Y0);x.lineTo(X1,Y1)}
+    for(let z=20;z<H2;z+=26){x.moveTo(...iso(gx+w+.12,gy-.1,z));x.lineTo(...iso(gx+w+.12,gy+d+.1,z));x.lineTo(...iso(gx-.1,gy+d+.12,z))}x.stroke();
+    const [cX,cY]=iso(gx-.3,gy-.3,0),top=o.h+90;x.strokeStyle="#ffb000";x.lineWidth=5;x.beginPath();x.moveTo(cX,cY);x.lineTo(cX,cY-top);x.lineTo(cX+150,cY-top+10);x.stroke();
+    const sw=Math.sin(t*1.2)*12,[hX,hY]=[cX+120+sw,cY-top+10];x.strokeStyle="#333";x.lineWidth=1.5;x.beginPath();x.moveTo(hX,hY);x.lineTo(hX,cY-h-30);x.stroke();x.fillStyle="#8a5a3a";x.fillRect(hX-9,cY-h-30,18,8);
+    LABS.push([2,"Стройка: "+o.name,...iso(gx+w/2,gy+d/2,o.h+40),"#ffd34d","#1d2130",17])}
   if(hi){const [X,Y]=iso(gx+w/2,gy+d/2,h+70);LABS.push([2,o.name,X,Y,"#33c9c0","#fff",18])}}
 function citySign(){const word="ПАЛМ-СИТИ",gx=9.1,g0=-3.2,step=.52;
   for(let g=g0-.2;g<g0+step*word.length;g+=.9){const [X,Y]=iso(gx,g);x.fillStyle="#7a5434";x.fillRect(X-3,Y-40,6,46);x.fillStyle="rgba(255,255,255,.5)";x.beginPath();x.ellipse(X,Y+6,9,3,0,0,7);x.fill()}
@@ -520,8 +526,20 @@ $('wx').onclick=()=>$('wish').classList.remove('on');
   function stop(){clearTimeout(gt);clearTimeout(wt);if(ac)ac.suspend();if(unlock)unlock.pause()}
   const first=()=>{if(on&&!started)play();};
   for(const ev of["pointerdown","touchstart","keydown"])addEventListener(ev,first,{passive:true});
+  // звук только пока страница на экране: свернули, закрыли, ушли в другое приложение — тишина
+  const quiet=()=>{stop()};const wake=()=>{if(on&&started&&!document.hidden)play()};
+  document.addEventListener("visibilitychange",()=>{document.hidden?quiet():wake()});
+  addEventListener("pagehide",()=>{stop();try{if(ac){ac.close();ac=null;started=false}}catch(e){}});
+  addEventListener("blur",quiet);addEventListener("focus",wake);document.addEventListener("freeze",quiet);
   btn.onclick=e=>{e.stopPropagation();on=!on;try{localStorage.setItem('pc-sound',on?'on':'off')}catch(err){}if(on)play();else stop();btn.textContent=on?"Звук: вкл":"Звук: выкл";btn.setAttribute('aria-pressed',on)}}
-if(location.protocol==='file:')window.PC={stats:()=>({onmap:people.filter(p=>p.onmap).length,chat:people.filter(p=>p.onmap&&p.act=='chat').length}),rob:()=>{robLocal={t0:Date.now(),h:H32('x'+Date.now())}},dbg:()=>sel?{n:sel.n,out:sel.out,sx:sel.sx,sy:sel.sy,cam,zoom,fly:!!fly}:null,setHour:h=>{hourOverride=h},find:n=>{$('q').value=n;$('f').requestSubmit()}};
+if(location.protocol==='file:')window.PC={
+  cam:(gx,gy,z)=>{const [X,Y]=iso(gx,gy);cam.x=X;cam.y=Y;zoom=z;fly=null},
+  pick:n=>{const p=people.find(q=>q.n===n);if(p)choose(p)},close:()=>{close();$('wish').classList.remove('on')},wish:()=>$('wbtn').click(),
+  outNames:()=>people.filter(p=>p.onmap&&p.out&&zoneOf(p.cx)>=1).map(p=>[p.n,p.cx,p.cy,p.act]),
+  construct:(gy,g,name)=>{let o=houses.find(h=>h.temp);if(!o){o={ty:"deco",gx:2.0-2.4,gy,w:2.4,d:2.4,h:160,name,col:"#ffd27a",trim:"#ff5fa2",cap:20,occ:0,pool:false,sign:true,seed:H32(name),temp:true};houses.push(o)}o.grow=g},
+  say:(t,c)=>{let el=$('say');if(!el){el=document.createElement('div');el.id='say';el.style.cssText="position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:5;font:800 34px Rubik,sans-serif;color:#fff;padding:12px 22px;border-radius:20px;text-align:center;max-width:90%;line-height:1.15";document.body.append(el)}el.style.display=t?"block":"none";el.textContent=t||"";el.style.background=c||"#ff5fa2"},
+  ui:v=>{for(const id of['snd'])$(id).style.display=v?'':'none';document.querySelector('.hint').style.display=v?'':'none'},
+  robAt:i=>{robLocal={t0:Date.now(),h:i}},stats:()=>({onmap:people.filter(p=>p.onmap).length,chat:people.filter(p=>p.onmap&&p.act=='chat').length}),rob:()=>{robLocal={t0:Date.now(),h:H32('x'+Date.now())}},dbg:()=>sel?{n:sel.n,out:sel.out,sx:sel.sx,sy:sel.sy,cam,zoom,fly:!!fly}:null,setHour:h=>{hourOverride=h},find:n=>{$('q').value=n;$('f').requestSubmit()}};
 }
 </script>
 </body>
