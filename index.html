@@ -40,6 +40,7 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
 .flk{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .js-motion .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .js-motion .rv.in{opacity:1;transform:none}
+@media(min-width:761px){.js-motion .tile.rv{opacity:1;transform:none;transition:none}.tiles .tile:hover{transform:none;box-shadow:0 0 0 5px #fff,0 9px 0 4px var(--mar)}}
 .snowfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .js-motion .sticker{animation:pop .9s cubic-bezier(.3,1.6,.5,1) both .15s}
 @keyframes pop{from{transform:scale(.6) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
@@ -250,7 +251,7 @@ h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.05;let
   <div class="wrap">
     <div>
       <h2>Палм-Сити — город подписчиков</h2>
-      <p>У каждого подписчика есть свой житель в городе у океана: с ником и короткой смешной историей. Себя можно найти поиском, а день и ночь в городе идут по московскому времени.</p>
+      <p>У каждого подписчика есть свой житель в городе у океана: с ником и короткой смешной историей. Себя можно найти поиском по нику.</p>
       <p>Город я собрал вместе с Claude. Это ещё один повод для зрителей возвращаться на канал и подписываться.</p>
     </div>
     <a class="btn main" href="palm-city/">Открыть город</a>
@@ -365,7 +366,7 @@ if(!reduce&&'IntersectionObserver' in window){
   let slot=0;
   const run=c=>{if(c.done)return;c.done=1;
     c.el.style.minWidth=Math.ceil(c.el.getBoundingClientRect().width)+'px';
-    const now=performance.now(),t0=Math.max(now,slot)+120,D=1400;slot=t0+350;
+    const now=performance.now(),t0=Math.max(now,slot)+150,D=1200;slot=t0+650;
     c.node.textContent=fmt(0,c.dec)+c.rest;
     const step=t=>{if(t<t0){requestAnimationFrame(step);return}
       const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);c.node.textContent=fmt(c.to*e,c.dec)+c.rest;if(k<1)requestAnimationFrame(step)};
