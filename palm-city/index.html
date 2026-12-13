@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YAgDr6z4J4x6PJWzo1cZflnfdeu9eNIM4BL3h6zP7w0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YAgDr6z4J4x6PJWzo1cZflnfdeu9eNIM4BL3h6zP7w0=' 'sha256-x8rviOc3Sn2u3I6W/NXuWlcp7dqrTDvcDh8FjsFj9mA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://onivvp.goatcounter.com; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Палм-Сити</title>
@@ -541,5 +541,6 @@ if(location.protocol==='file:')window.PC={stories:()=>[...STORY.entries()],
   robAt:i=>{robLocal={t0:Date.now(),h:i}},stats:()=>({onmap:people.filter(p=>p.onmap).length,chat:people.filter(p=>p.onmap&&p.act=='chat').length}),rob:()=>{robLocal={t0:Date.now(),h:H32('x'+Date.now())}},dbg:()=>sel?{n:sel.n,out:sel.out,sx:sel.sx,sy:sel.sy,cam,zoom,fly:!!fly}:null,setHour:h=>{hourOverride=h},find:n=>{$('q').value=n;$('f').requestSubmit()}};
 }
 </script>
+<script>{try{const q=new URLSearchParams(location.search),m={tt:"tiktok",ig:"instagram",yt:"youtube"},r=m[q.get("ref")]||document.referrer||"";new Image().src="https://onivvp.goatcounter.com/count?p="+encodeURIComponent("/palm-city")+"&t="+encodeURIComponent(document.title)+"&r="+encodeURIComponent(r)+"&s="+encodeURIComponent(screen.width+","+screen.height+","+(window.devicePixelRatio||1))+"&b=0&rnd="+Math.random().toString(36).slice(2)}catch(e){}}</script>
 </body>
 </html>
