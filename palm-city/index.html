@@ -2,6 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+fAniN5WSZ9f2UcLHdPNvqdnNyRpFoyiCvrOHUCg5Zg='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Палм-Сити</title>
 <meta name="claude:search" content="Интерактивный изометрический город у океана, где каждый подписчик канала живёт как маленький житель со своим ником и забавной историей. Город можно двигать и приближать, искать свой ник, смотреть, как по набережной ездят машины, а день сменяется ночью по московскому времени с фонарями и светящимися окнами. Пастельные отели, пальмы и пляж в духе ретро-курорта, как в мультяшной градостроительной игре.">
@@ -33,7 +35,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 <header>
   <div class="bar"><h1>Палм<span>-</span>Сити</h1><div class="st"><div>в городе<b class="t" id="clk">--:--</b></div><div>жителей<b id="pop">0</b></div><div>казна<b id="cash" style="color:#ffd34d">$0</b></div></div></div>
-  <form id="f"><input id="q" list="nicks" placeholder="Найди свой ник" autocomplete="off" aria-label="Ник"><datalist id="nicks"></datalist><button>Найти</button></form>
+  <form id="f"><input id="q" list="nicks" placeholder="Найди свой ник" autocomplete="off" spellcheck="false" maxlength="40" aria-label="Ник"><datalist id="nicks"></datalist><button>Найти</button></form>
   <div id="msg"></div>
 </header>
 <style>
@@ -109,7 +111,7 @@ function build(list){
     const z=h%20,zone=z<7?2.2:z<12?4.25:z<16?5.2+(h%7)*.2:-1.5-(h%5)*.15,rest=(h>>>9)%3==0;
     return {n,pl,ho,apt:ho.occ,h,zone,rest,base:ho.gy+ho.d/2+((h>>>4)%5-2)*.6,amp:1+(h%6)*.5,sp:.12+(h%9)*.03,ph:(h%1000)/50}});
   assignStories(list);document.getElementById('pop').textContent=list.length;
-  document.getElementById('nicks').innerHTML=list.slice(0,2000).map(r=>`<option value="${r[0].replace(/[&<>"']/g,'')}">`).join('');
+  {const dl=document.getElementById('nicks');dl.replaceChildren(...list.slice(0,2000).map(r=>{const o=document.createElement('option');o.value=r[0];return o}))}
 }
 build(REAL);
 
@@ -393,10 +395,10 @@ function showHouse(h){sel=null;$('cn').textContent=h.name[0].toUpperCase()+h.nam
   const names=people.filter(p=>p.ho===h).slice(0,8).map(p=>"@"+p.n);$('cs').textContent=names.length?"Здесь живут: "+names.join(", ")+(h.occ>8?" и другие":""):"Пока пусто";card.classList.add('on')}
 function close(){if(sel)sel.lock=null;sel=null;card.classList.remove('on')}
 $('cx').onclick=close;
-$('f').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim().replace(/^@/,'').toLowerCase();if(!q)return;
+$('f').addEventListener('submit',e=>{e.preventDefault();const raw=$('q').value.slice(0,40).trim().replace(/^@/,'').toLowerCase(),q=raw.replace(/[^\p{L}\p{N}._]/gu,'');if(!q||q!==raw){msg.textContent=q?"В нике бывают только буквы, цифры, точка и подчёркивание.":"Введи ник.";msg.style.display='block';return}
   const p=people.find(p=>p.n.toLowerCase()===q)||people.find(p=>p.n.toLowerCase().includes(q));
   if(p){choose(p);$('q').blur()}else{msg.textContent="Такого жителя пока нет. Подпишись на канал — и в следующей серии тебя заселят.";msg.style.display='block';close()}});
-window.PC={rob:()=>{robLocal={t0:Date.now(),h:H32('x'+Date.now())}},dbg:()=>sel?{n:sel.n,out:sel.out,sx:sel.sx,sy:sel.sy,cam,zoom,fly:!!fly}:null,setHour:h=>{hourOverride=h},find:n=>{$('q').value=n;$('f').requestSubmit()}};
+if(location.protocol==='file:')window.PC={rob:()=>{robLocal={t0:Date.now(),h:H32('x'+Date.now())}},dbg:()=>sel?{n:sel.n,out:sel.out,sx:sel.sx,sy:sel.sy,cam,zoom,fly:!!fly}:null,setHour:h=>{hourOverride=h},find:n=>{$('q').value=n;$('f').requestSubmit()}};
 }
 </script>
 </body>
