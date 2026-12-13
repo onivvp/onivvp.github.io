@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-euBHHbv/++HYXp5/Cn+mWY14TLwyy+zf7jV7PHfDpB4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jkA9rhN725nmhGoLQRPA2v4hWZfLYC4xkQhgDB9rZ8A='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Палм-Сити</title>
@@ -87,10 +87,10 @@ const REAL = [
 const CITY={
   built:[{ty:"motel",gy:-7.2,w:1.9,d:3.4,h:72,name:"отель «Фламинго»",pal:0},{ty:"house",gy:-2.9,w:1.6,d:1.7,h:50,name:"вилла «Ракушка»",pal:1}],
   lots:[0.4,3.6,6.8],
-  wish:[["Ёлка и гирлянды к Новому году",250],["Пляжный бар",350],["Асфальт на набережной",400],["Салют на Новый год",500],["Пирс для рыбаков",600],["Новый отель на 20 жителей",1500],["Полицейский участок — меньше ограблений",2000],["Ночной клуб",3000]],
+  wish:[["Ёлка и гирлянды к Новому году",2500],["Пляжный бар",4000],["Асфальт на набережной",5000],["Салют на Новый год",6000],["Пирс для рыбаков",8000],["Новый отель на 20 жителей",15000],["Полицейский участок — меньше ограблений",20000],["Ночной клуб",30000]],
   party:Date.parse("2027-01-01T00:00:00+03:00")};
 const CROSS=[-5.2,5.0],BACKX=-0.6;
-const ECON={start:Date.parse("2026-12-13T18:00:00+02:00"),perSub:10,bonus:0,spent:0,robEvery:90*60e3,robLoss:20};
+const ECON={start:Date.parse("2026-12-13T20:00:00+02:00"),perSub:10,likes:0,sends:0,reposts:0,comments:0,bonus:0,spent:0,robEvery:4*36e5,RATES:{sub:10,like:1,send:5,repost:10,comment:2}};
 
 const cv=document.getElementById('c'),x=cv.getContext('2d');
 const TW=128,TH=64,iso=(gx,gy,z=0)=>[(gx-gy)*TW/2,(gx+gy)*TH/2-z];
@@ -155,8 +155,10 @@ for(let i=PALMS.length-1;i>=0;i--){const p=PALMS[i];if([...BENCH,...LAMPS,...UMB
 let fast=false,fastBase=0,fastStart=0,hourOverride=null;
 function robbery(k){const t0=ECON.start+k*ECON.robEvery+(H32("rob"+k)%1000)/1000*ECON.robEvery*.6;return {t0,h:H32("h"+k)}}
 let robLocal=null;
-function stolen(now){let n=0;for(let k=0;;k++){const r=robbery(k);if(r.t0>now)break;n++}return n*ECON.robLoss}
-const cashNow=()=>people.length*ECON.perSub+ECON.bonus-ECON.spent-stolen(Date.now());
+function stolen(now){let n=0;for(let k=0;;k++){const r=robbery(k);if(r.t0>now)break;n++}return n*robLoss()}
+const income=()=>people.length*ECON.RATES.sub+ECON.likes*ECON.RATES.like+ECON.sends*ECON.RATES.send+ECON.reposts*ECON.RATES.repost+ECON.comments*ECON.RATES.comment+ECON.bonus;
+const robLoss=()=>Math.max(50,Math.round(income()*.03/10)*10);
+const cashNow=()=>income()-ECON.spent-stolen(Date.now());
 const gameHour=()=>((Date.now()/75e3+10)%24+24)%24;
 function mskHour(now){if(hourOverride!=null)return hourOverride;return fast?(fastBase+(now-fastStart)/2500)%24:gameHour()}
 function light(hr){ // 1 = день, 0 = ночь; warm = закат/рассвет
@@ -442,7 +444,7 @@ function frame(now){const t=now/1000,dt=Math.min(.05,(now-(last||now))/1000);las
     x.globalCompositeOperation="lighter";for(const [X,Y,r,c] of GLOW){const g=x.createRadialGradient(X,Y,0,X,Y,r);const a=Math.min(1,night*1.2)*.55;g.addColorStop(0,c+Math.round(a*255).toString(16).padStart(2,"0"));g.addColorStop(1,c+"00");x.fillStyle=g;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
     x.globalCompositeOperation="source-over"}
   if(ROB&&ROB.e<14){x.save();x.setTransform(1,0,0,1,0,0);x.fillStyle=Math.sin(ROB.e*9)>0?"rgba(255,40,40,.2)":"rgba(40,90,255,.2)";x.fillRect(0,0,cv.width,cv.height);x.restore()}
-  robMsg.style.display=ROB?"block":"none";if(ROB)robMsg.textContent=`Ограбление: ${ROB.ho.name}! Из казны унесли $${ECON.robLoss}`;
+  robMsg.style.display=ROB?"block":"none";if(ROB)robMsg.textContent=`Ограбление: ${ROB.ho.name}! Из казны унесли $${robLoss()}`;
   cashEl.textContent="$"+Math.max(0,cashNow()).toLocaleString("ru-RU");
   // выбранный житель поверх домов, подписи
   if(sel&&sel.out&&!sel.mode){person(sel,sel.sx,sel.sy,t,true,true,.6)}
@@ -477,7 +479,7 @@ $('cx').onclick=close;
 $('f').addEventListener('submit',e=>{e.preventDefault();const raw=$('q').value.slice(0,40).trim().replace(/^@/,'').toLowerCase(),q=raw.replace(/[^\p{L}\p{N}._]/gu,'');if(!q||q!==raw){msg.textContent=q?"В нике бывают только буквы, цифры, точка и подчёркивание.":"Введи ник.";msg.style.display='block';return}
   const p=people.find(p=>p.n.toLowerCase()===q)||people.find(p=>p.n.toLowerCase().includes(q));
   if(p){choose(p);$('q').blur()}else{msg.textContent="Такого жителя пока нет. Подпишись на канал — и в следующей серии тебя заселят.";msg.style.display='block';close()}});
-$('wbtn').onclick=()=>{const cash=Math.max(0,cashNow());$('wd').textContent=`В казне $${cash.toLocaleString('ru-RU')}. Каждый житель приносит $${ECON.perSub}. Что строить, решаем голосованием в комментариях под последним роликом.`;
+$('wbtn').onclick=()=>{const cash=Math.max(0,cashNow());const R=ECON.RATES;$('wd').textContent=`В казне $${cash.toLocaleString('ru-RU')}. Казну пополняют: подписка $${R.sub}, лайк $${R.like}, отправка другу $${R.send}, репост $${R.repost}, комментарий $${R.comment}. Это не весь список — предлагай своё в комментариях под последним роликом, там же голосуем.`;
   $('wl').replaceChildren(...CITY.wish.map(([n,c])=>{const d=document.createElement('div');d.className='it';const a=document.createElement('div'),s1=document.createElement('span'),s2=document.createElement('span');s1.textContent=n;s2.textContent='$'+c.toLocaleString('ru-RU');a.append(s1,s2);const i=document.createElement('i'),b=document.createElement('b');b.style.width=Math.min(100,cash/c*100)+'%';i.append(b);d.append(a,i);return d}));
   close();$('wish').classList.add('on')};
 $('wx').onclick=()=>$('wish').classList.remove('on');
