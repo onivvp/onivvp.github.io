@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uPkAtOTnl7tQ8SQbbzOVZqPpwdRW2dNeiwk67JTrI40=' 'sha256-x8rviOc3Sn2u3I6W/NXuWlcp7dqrTDvcDh8FjsFj9mA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://onivvp.goatcounter.com; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wWQILP9UHbgbc09FYAgdM73rGkr7PAWF+YiiD+985Gk=' 'sha256-x8rviOc3Sn2u3I6W/NXuWlcp7dqrTDvcDh8FjsFj9mA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://onivvp.goatcounter.com; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Палм-Сити</title>
@@ -84,7 +84,8 @@ const REAL = [
  ["mr.green.solomon","Instagram"],["kndssffrvzss02","Instagram"],["vlados_palitra","Instagram"],["renata528682","Instagram"],["abulgazinbahtiyar","Instagram"],["nyghddddd","Instagram"],["roo4332","Instagram"],["sch.m.k","Instagram"],["_roman_solovev_","Instagram"],["arturo_aleks777","Instagram"],["snugbanjo","Instagram"],["___glebov___202","Instagram"],["valek_11.02","Instagram"],["__a.__v._","Instagram"],["gta6_run","Instagram"],["montius699","Instagram"],["ilnar3466","Instagram"],["ras_khaps","Instagram"],["koterixx","Instagram"],["tutututatatatbebebeb","Instagram"],["d.novoselov.001","Instagram"],["59mi_ra59","Instagram"],["grandioze_nezabudka","Instagram"],["sergey_bear1988","Instagram"],["danil_kabachok","Instagram"],["mister_robot888","Instagram"],["zhorapapyan","Instagram"],["shahinsmbdd","Instagram"],["mr_biznesboy","Instagram"],["kachiginvladimir","Instagram"],["vasii2004__","Instagram"],["mukhtar_vevo","Instagram"],["emeraldkiss2033","Instagram"],["denisds235783929376326","Instagram"],["serpikovaleksandr","Instagram"],["__aura_1312","Instagram"],["gucci1ale","Instagram"],["igor_vit.9428","Instagram"],["alexey2571999","Instagram"],["mohamed_adel_0071","Instagram"],["timur_galimov____","Instagram"],["kostaedemskij","Instagram"],["tommy_corello","Instagram"],["axaxaxaxaxaxaxaxaxaxbd","Instagram"],["andreheyet","Instagram"],["b1ackside","Instagram"],["ismailova_makhinur","Instagram"],["viacheslavminenok","Instagram"],["alekskholkovskii","Instagram"],["d1nsun","Instagram"],["rocker_nomad","Instagram"],["disaaa35","Instagram"],["_rkovna_","Instagram"],["og.kniffa","Instagram"],["sovdus.tany","Instagram"],["matteo___lattanzi","Instagram"],["_artursintsov_","Instagram"],["user198878","Instagram"],["danila_garanin","Instagram"],["waheebkassar62024","Instagram"],["aorzlv","Instagram"],["vilett_vs","Instagram"],["kogevnikova","Instagram"],["boiarinov742","Instagram"],["__aestas__","Instagram"],["oleg19794","Instagram"],["paulitslava","Instagram"],["ar1stell","Instagram"],["nurutdinova_liliya","Instagram"],["kileva_lusi","Instagram"],["david7983841","Instagram"],["ksuni4ka_di","Instagram"],["iuriidiakonu","Instagram"],["laurent.liil","Instagram"],["popov____alexandr","Instagram"],["diakonu.041","Instagram"],
  ["shishilov.ivan","Instagram"],["nikisolomonizraev","Instagram"],["timsmolk","Instagram"],["its.vicutsa","Instagram"],
  ["t0011z","Instagram"],["boch110419","Instagram"],["demtus.2016","Instagram"],
- ["fpoliakovoi","Instagram"],["ali.izmailow","Instagram"]];
+ ["fpoliakovoi","Instagram"],["ali.izmailow","Instagram"],
+ ["morkov4ik6767","Instagram"],["regina_kuchma","Instagram"],["s_t_354","TikTok"],["zakhar.rudkovskiy","TikTok"],["_islam462","TikTok"],["marekov_999","TikTok"],["zzzeem__","TikTok"],["nho72162","TikTok"]];
 // ===== экономика серии =====
 // ===== что построено и что можно построить (меняется по итогам голосований) =====
 const CITY={
@@ -94,7 +95,7 @@ const CITY={
   party:Date.parse("2027-01-01T00:00:00+03:00")};
 const CROSS=[-5.2,5.0],BACKX=-0.6;
 // robOn — ограбления включены; robFrom — с какого момента считать новые; robbed — уже украдено до паузы.
-const ECON={start:Date.parse("2026-12-13T20:00:00+02:00"),perSub:10,likes:46,sends:3,reposts:1,comments:2,saves:7,bonus:0,spent:0,robEvery:4*36e5,robOn:false,robFrom:0,robbed:250,RATES:{sub:10,like:1,send:5,repost:10,comment:2,save:5}};
+const ECON={start:Date.parse("2026-12-13T20:00:00+02:00"),perSub:10,likes:77,sends:7,reposts:1,comments:4,saves:8,bonus:0,spent:0,robEvery:4*36e5,robOn:false,robFrom:0,robbed:250,RATES:{sub:10,like:1,send:5,repost:10,comment:2,save:5}};
 
 const cv=document.getElementById('c'),X0=cv.getContext('2d');let x=X0,OFF=null,OFF2=null;
 const TW=128,TH=64,iso=(gx,gy,z=0)=>[(gx-gy)*TW/2,(gx+gy)*TH/2-z];
@@ -108,6 +109,10 @@ const ST_B=["сейчас ищет, где продают холодный ли�
 const ST_C=["Гулять не любит, выходит только в магазин.", "Терпеть не может песок в кроссовках.", "Мечтает о ларьке с шаурмой на набережной.", "Знает всех соседей в лицо, но путает их ники.", "Боится голубей больше, чем грабителей.", "Считает себя лучшим водителем в городе. Прав нет.", "Копит на яхту. Пока хватает на весло.", "Ходит в солнечных очках даже ночью.", "Уверяет, что пальмы шепчутся по ночам.", "Собирает ракушки и ни с кем не делится.", "Не умеет плавать, но всем рассказывает про сёрфинг.", "Коллекционирует магнитики из города, в котором живёт.", "Каждый вечер обещает лечь спать пораньше.", "Здоровается с каждой машиной на набережной.", "Мечтает о номере с бассейном на крыше.", "Никогда не снимает гавайскую рубашку.", "Считает, что лучший завтрак — это вчерашний ужин.", "Пьёт кофе с солью и всем его советует.", "Ненавидит понедельники, даже в отпуске.", "Читает гороскопы для пальм.", "Всегда опаздывает, даже если идти два шага.", "Любит спорить, даже с навигатором.", "Фотографирует еду, пока она не остынет.", "Узнаёт все сплетни города раньше всех.", "Разговаривает с кактусом, кактус молчит.", "Никогда не читает инструкции.", "Носит носки с сандалиями и гордится этим.", "Хранит сбережения внутри кокоса.", "Мечтает стать мэром, хотя мэра в городе нет.", "Считает чаек личными врагами.", "Начинает танцевать от любого звука.", "Пишет списки дел и тут же их теряет.", "Чихает так, что слышно на соседнем пляже.", "Уверяет, что море солёное из-за туристов.", "Берёт с собой зонт даже в жару.", "Считает, что ограбления — это пиар.", "Спит только с включённым фонариком.", "Обожает очереди: там можно поболтать.", "Любит мороженое со вкусом кукурузы.", "Говорит «всё по плану», когда ничего не по плану.", "Шутит так, что смеётся в одиночку.", "Знает три языка: русский, мемы и жесты.", "Носит рюкзак, в котором есть всё, кроме нужного.", "В спорах не проигрывает, просто уходит.", "Боится темноты, поэтому дружит с фонарщиком.", "Любит дождь, но в Палм-Сити его не бывает.", "Пересказывает фильмы целиком, со спойлерами.", "Всегда находит деньги на мороженое, но не на аренду.", "Мечтает о собаке, а пока растит кактус.", "Считает песок лучшим массажем для ног.", "Делится последним печеньем, но с грустным лицом.", "Обожает всё розовое, особенно отели.", "Записывает сны в блокнот, и все они про еду.", "Ходит медленно, потому что так солиднее.", "Со всеми вежливо здоровается, даже с крабами.", "Подпевает старым песням невпопад.", "Садится всегда на одну и ту же лавочку.", "Следит за всеми каналами про стройку.", "Мечтает о снеге, хотя живёт у моря.", "Каждый понедельник начинает новую жизнь.", "Может заблудиться даже в собственной палатке.", "Хранит чеки за всё, даже за воздух.", "Видит в каждом лимоне глубокий смысл.", "Непобедим в «камень, ножницы, бумага».", "Торгуется, даже когда цена уже ноль.", "Любит закаты больше рассветов, потому что дольше спит.", "Всегда знает, где ближайший туалет.", "Верит, что под отелем зарыт пиратский клад.", "Носит в кармане запасной носок.", "Обещает помочь со стройкой, но только советом."];
 const T3=[(a,b,c)=>`${a}, а ${b}. ${c}`,(a,b,c)=>`${c} ${a}, а ${b}.`,(a,b,c)=>`${a}. Прямо ${b}. ${c}`];
 const STORY=new Map();
+// личная внешность жителя (по просьбе)
+const LOOK={"ksuni4ka_di":{girl:true}};
+// питомцы, которые ходят рядом с хозяином
+const PETS=[{owner:"ksuni4ka_di",name:"Соня",kind:"sphynx",on:false,cx:0,cy:0,dir:1,mode:0}];
 const CUSTOM={"shishilov.ivan":"Держит тележку с пиццей и шаурмой у пляжа: с утра до вечера у прилавка, ночью катит её домой. Рыжий кот сидит рядом на лавке со своей тарелкой и следит, чтобы никто не ушёл без оплаты."};
 function assignStories(list){STORY.clear();const cnt=[ST_A,ST_B,ST_C].map(p=>new Array(p.length).fill(0));
   const take=(k,h)=>{const c=cnt[k],m=Math.min(...c);let i=h%c.length;while(c[i]!==m)i=(i+1)%c.length;c[i]++;return i};
@@ -133,7 +138,7 @@ function build(list){
     ho.occ++;const h=H32(n);
     const z=h%20,zone=z<6?2.2:z<12?4.25:z<19?5.2+(h%7)*.2:BACKX,rest=(h>>>9)%3==0;
     return {n,pl,ho,apt:ho.occ,h,zone,rest,base:Math.max(-14,Math.min(16,ho.gy+ho.d/2+((h>>>4)%5-2)*.6)),amp:1+(h%6)*.5,sp:.05+(h%9)*.01,ph:(h%1000)/50,onmap:false}});
-  assignStories(list);document.getElementById('pop').textContent=list.length;
+  assignStories(list);for(const Q of PETS)if(STORY.has(Q.owner))STORY.set(Q.owner,STORY.get(Q.owner)+" Везде ходит со своей лысой серой кошкой Соней.");document.getElementById('pop').textContent=list.length;
   {const dl=document.getElementById('nicks');dl.replaceChildren(...list.slice(0,2000).map(r=>{const o=document.createElement('option');o.value=r[0];return o}))}
 }
 function nearTent(gx,gy,r){for(const t of tents)if(Math.abs(t.gx+.4-gx)<r&&Math.abs(t.gy+.4-gy)<r)return true;return false}
@@ -360,7 +365,8 @@ function person(p,X,Y,t,walk,hi,alpha=1,sit=false){if(sit){Y+=4}const h=p?p.h:12
   x.globalAlpha=alpha;
   if(hi){const k=1+.15*Math.sin(t*6);x.strokeStyle="#ffd34d";x.lineWidth=4;x.beginPath();x.ellipse(X,Y,24*k,9*k,0,0,7);x.stroke()}
   x.fillStyle="rgba(0,0,0,.22)";x.beginPath();x.ellipse(X,Y,11,4.5,0,0,7);x.fill();
-  const skin=SK[h%5],shirt=SH[(h>>>3)%9],pants=PA[(h>>>7)%6],hair=HA[(h>>>11)%6],shorts=(h>>>14)%3==0,skirt=(h>>>15)%5==0,hs=(h>>>17)%6,glasses=(h>>>20)%3==0,bag=(h>>>22)%4==0,cap=(h>>>24)%4==0;
+  let skin=SK[h%5],shirt=SH[(h>>>3)%9],pants=PA[(h>>>7)%6],hair=HA[(h>>>11)%6],shorts=(h>>>14)%3==0,skirt=(h>>>15)%5==0,hs=(h>>>17)%6,glasses=(h>>>20)%3==0,bag=(h>>>22)%4==0,cap=(h>>>24)%4==0;
+  const lk=p&&LOOK[p.n];if(lk&&lk.girl){skirt=true;shorts=false;hs=1;cap=false}
   if(sit){for(const s of[-1,1]){x.fillStyle=pants;rr(X-6+(s+1)*3.5,Y-18,5,7,2);x.fill();rr(X-5+(s+1)*3.5,Y-14,4.5,10,2);x.fill();x.fillStyle="#2a2a2a";rr(X-6+(s+1)*3.5,Y-5,6.5,3.5,1.5);x.fill()}}
   else for(const s of[-1,1]){const sw=walk?Math.sin(ph)*3*s:0;const lx=X-4.5+(s+1)*3+sw*.4;
     x.fillStyle=shorts?skin:pants;rr(lx,Y-15,4.5,13,2);x.fill();if(shorts){x.fillStyle=pants;rr(lx-.5,Y-17,5.5,6,2);x.fill()}
@@ -405,20 +411,21 @@ function cart(gx,gy,t,night,open){const w=CART[2],d=CART[3];
     if(night>0){const [X,Y]=iso(gx+w/2,gy+d/2,60);GLOW.push([X,Y,70,"#ffd98a"])}}
   else{prism(gx+.02,gy-.02,.16,d+.04,6,35,"#e84545","#c93a3a","#a83030");
     {const [X,Y]=iso(gx+w,gy+d/2,44);x.save();x.translate(X,Y);x.transform(1,-.5,0,1,0,0);x.fillStyle="#ffffff";x.strokeStyle="#c93a3a";x.lineWidth=2;x.fillRect(-24,-9,48,15);x.strokeRect(-24,-9,48,15);x.fillStyle="#c93a3a";x.font="800 8px Rubik,sans-serif";x.textAlign="center";x.fillText("ЗАКРЫТО",0,1.5);x.restore()}}}
-function catDraw(X,Y,t,mode,dir,plate){
+function catDraw(X,Y,t,mode,dir,plate,kind){const sx=kind=="sphynx";
   if(plate){x.fillStyle="#ffffff";x.beginPath();x.ellipse(X+(dir<0?-15:15),Y-1,7,3,0,0,7);x.fill();x.fillStyle="#ff9a52";x.beginPath();x.ellipse(X+(dir<0?-15:15),Y-2.5,4,1.8,0,0,7);x.fill()}
-  x.save();x.translate(X,Y);x.scale(dir<0?-1:1,1);const O="#f29a38",D="#c96f1f",Lt="#ffd7a0";x.lineCap="round";
+  x.save();x.translate(X,Y);x.scale(dir<0?-1:1,1);const O=sx?"#a8a2a6":"#f29a38",D=sx?"#8d878b":"#c96f1f",Lt=sx?"#c9bfc2":"#ffd7a0",EAR=sx?1.45:1;x.lineCap="round";
   x.fillStyle="rgba(0,0,0,.2)";x.beginPath();x.ellipse(0,0,mode?8:12,3,0,0,7);x.fill();
-  const head=(hx,hy)=>{x.fillStyle=O;for(const s of[-1,1]){x.beginPath();x.moveTo(hx+s*2,hy-4);x.lineTo(hx+s*5.5,hy-10);x.lineTo(hx+s*6,hy-2);x.closePath();x.fill()}
+  const head=(hx,hy)=>{x.fillStyle=O;for(const s of[-1,1]){x.beginPath();x.moveTo(hx+s*2,hy-4);x.lineTo(hx+s*5.5*EAR,hy-10*EAR);x.lineTo(hx+s*6*EAR,hy-2);x.closePath();x.fill();if(sx){x.fillStyle="#f2a7b0";x.beginPath();x.moveTo(hx+s*3,hy-4.5);x.lineTo(hx+s*5.2*EAR,hy-8.6*EAR);x.lineTo(hx+s*5.4*EAR,hy-3);x.closePath();x.fill();x.fillStyle=O}}
     x.beginPath();x.arc(hx,hy,5.8,0,7);x.fill();x.fillStyle=Lt;x.beginPath();x.ellipse(hx+1,hy+2.2,3.2,2.2,0,0,7);x.fill();
-    const bl=Math.sin(t*1.3+X)>.96;x.fillStyle="#1d2130";if(bl){x.fillRect(hx-3,hy-1,2.4,.9);x.fillRect(hx+2,hy-1,2.4,.9)}else{x.beginPath();x.arc(hx-1.8,hy-.6,1.1,0,7);x.arc(hx+3.2,hy-.6,1.1,0,7);x.fill()}
+    if(sx){x.strokeStyle=D;x.lineWidth=.9;for(const k of[-3.6,-2.4]){x.beginPath();x.moveTo(hx-2.5,hy+k);x.quadraticCurveTo(hx+.7,hy+k-1,hx+3.5,hy+k);x.stroke()}}
+    const bl=Math.sin(t*1.3+X)>.96;if(sx&&!bl){x.fillStyle="#9fd86b";x.beginPath();x.ellipse(hx-1.8,hy-.4,1.7,1.2,0,0,7);x.ellipse(hx+3.2,hy-.4,1.7,1.2,0,0,7);x.fill()}x.fillStyle="#1d2130";if(bl){x.fillRect(hx-3,hy-1,2.4,.9);x.fillRect(hx+2,hy-1,2.4,.9)}else{x.beginPath();x.arc(hx-1.8,hy-.6,1.1,0,7);x.arc(hx+3.2,hy-.6,1.1,0,7);x.fill()}
     x.fillStyle="#ff8fa3";x.beginPath();x.arc(hx+1,hy+1.6,.9,0,7);x.fill()};
   if(mode==0){const ph=t*9;x.strokeStyle=D;x.lineWidth=3;for(const [lx,o] of[[-6,0],[6,Math.PI],[-3,Math.PI],[8,0]]){const s=Math.sin(ph+o)*3;x.beginPath();x.moveTo(lx,-7);x.lineTo(lx+s,0);x.stroke()}
-    x.strokeStyle=O;x.lineWidth=3.5;x.beginPath();x.moveTo(-9,-10);x.quadraticCurveTo(-17,-14+Math.sin(t*4)*2,-15,-22+Math.sin(t*4)*3);x.stroke();
-    x.fillStyle=O;x.beginPath();x.ellipse(0,-10,10,5.5,0,0,7);x.fill();x.strokeStyle=D;x.lineWidth=1.5;for(const k of[-5,-1,3]){x.beginPath();x.moveTo(k,-15);x.lineTo(k+1.5,-11);x.stroke()}head(11,-15)}
-  else{const wg=Math.sin(t*2.2)*3;x.strokeStyle=O;x.lineWidth=3.5;x.beginPath();x.moveTo(-4,-2);x.quadraticCurveTo(6,2,12,-2+wg);x.stroke();
+    x.strokeStyle=O;x.lineWidth=sx?2.2:3.5;x.beginPath();x.moveTo(-9,-10);x.quadraticCurveTo(-17,-14+Math.sin(t*4)*2,-15,-22+Math.sin(t*4)*3);x.stroke();
+    x.fillStyle=O;x.beginPath();x.ellipse(0,-10,10,5.5,0,0,7);x.fill();if(!sx){x.strokeStyle=D;x.lineWidth=1.5;for(const k of[-5,-1,3]){x.beginPath();x.moveTo(k,-15);x.lineTo(k+1.5,-11);x.stroke()}}head(11,-15)}
+  else{const wg=Math.sin(t*2.2)*3;x.strokeStyle=O;x.lineWidth=sx?2.2:3.5;x.beginPath();x.moveTo(-4,-2);x.quadraticCurveTo(6,2,12,-2+wg);x.stroke();
     x.fillStyle=O;x.beginPath();x.ellipse(0,-9,6.5,8.5,0,0,7);x.fill();x.fillStyle=Lt;x.beginPath();x.ellipse(2.5,-8,3,5,0,0,7);x.fill();
-    x.strokeStyle=D;x.lineWidth=1.5;for(const k of[-12,-9]){x.beginPath();x.moveTo(-6,k);x.lineTo(-2.5,k+1);x.stroke()}head(1.5,-20)}
+    if(!sx){x.strokeStyle=D;x.lineWidth=1.5;for(const k of[-12,-9]){x.beginPath();x.moveTo(-6,k);x.lineTo(-2.5,k+1);x.stroke()}}head(1.5,-20)}
   x.restore()}
 function swimmer(p,X,Y,t,moving){const h=p.h,skin=SK[h%5],hair=HA[(h>>>11)%6],a=t*3.2+h;
   x.strokeStyle="rgba(255,255,255,.75)";x.lineWidth=2;x.beginPath();x.ellipse(X,Y-2,15+Math.sin(t*2+h)*2,5,0,0,7);x.stroke();
@@ -645,6 +652,16 @@ function frame(now){const t=now/1000,dt=Math.min(.05,(now-(last||now))/1000);las
   flight(VOL.filter(q=>q.mode==6),1.35,120,"ball","v");BAD.forEach((c,k)=>flight(c.filter(q=>q.mode==6),1.05,75,"shuttle","b"+k));
   // рыжий кот: ходит за хозяином тележки, на работе сидит на лавке со своей тарелкой
   {const [X,Y]=iso(CART[0],CART[1]);if(vis(X,Y)){const op=vendAt;add(0,0,()=>cart(CART[0],CART[1],t,night,op),[CART[0],CART[1],CART[2],CART[3]],90)}}
+  // питомцы жителей: ходят рядом, садятся, когда хозяин остановился, уходят с ним домой
+  for(const Q of PETS){const v=Q.p||(Q.p=people.find(q=>q.n===Q.owner));if(!v)continue;
+    if(v.onmap){let tx=v.cx,ty=v.cy+.38;if(v.cx>7.05)tx=7.05;
+      if(!Q.on){Q.on=true;if(firstFrame){Q.cx=tx;Q.cy=ty}else[Q.cx,Q.cy]=door(v)}
+      const d=Math.hypot(tx-Q.cx,ty-Q.cy),ox=Q.cx,oy=Q.cy;if(Q.fol&&d<.25)Q.fol=false;else if(!Q.fol&&d>.7)Q.fol=true;
+      if(Q.fol)walkTo(Q,tx,ty,dt,d>1.4?.95:.62);const mv=Math.abs(Q.cx-ox)+Math.abs(Q.cy-oy);
+      if(mv>1e-5){Q.dir=(Q.cx-ox)-(Q.cy-oy)>0?1:-1;Q.still=0}else Q.still=(Q.still||0)+dt;Q.mode=Q.still<.35?0:2}
+    else if(Q.on){const [a,b]=door(v),ox=Q.cx,oy=Q.cy;if(walkTo(Q,a,b,dt,.7))Q.on=false;if(Math.abs(Q.cx-ox)+Math.abs(Q.cy-oy)>1e-5)Q.dir=(Q.cx-ox)-(Q.cy-oy)>0?1:-1;Q.mode=0}
+    if(Q.on){if(zoneOf(Q.cx)===2)BLOCK.push(nearest(CROSS,Q.cy));const [X,Y]=iso(Q.cx,Q.cy);
+      if(vis(X,Y)){const m=Q.mode,dr=Q.dir;add(Q.cx,Q.cy,()=>catDraw(X,Y,t,m==0?0:1,dr,false,Q.kind),null,40,24);if(zoom>=.95)LABS.push([0,Q.name,X,Y-32,"rgba(255,255,255,.92)","#7b6f75",10])}}}
   if(VP){const v=VP,C=CAT;
     if(v.onmap){let tx,ty,seat=0;
       if(v.mode==5){const ph=Math.floor((t+7)/40)%3;if(ph<2){tx=BENCH[CATB][0]+.08;ty=BENCH[CATB][1]-.2;seat=1}else{tx=4.66;ty=1.62;seat=2}}else{tx=v.cx;ty=v.cy}
@@ -654,7 +671,7 @@ function frame(now){const t=now/1000,dt=Math.min(.05,(now-(last||now))/1000);las
       if(mv>1e-5){C.dir=(C.cx-ox)-(C.cy-oy)>0?1:-1;C.still=0}else C.still=(C.still||0)+dt;
       C.mode=C.still<.35?0:seat==1&&th?1:2}
     else if(C.on){const [a,b]=door(v),ox=C.cx,oy=C.cy;if(walkTo(C,a,b,dt,.7))C.on=false;if(Math.abs(C.cx-ox)+Math.abs(C.cy-oy)>1e-5)C.dir=(C.cx-ox)-(C.cy-oy)>0?1:-1;C.mode=0}
-    if(C.on){const [X,Y]=iso(C.cx,C.cy);if(vis(X,Y)){if(C.mode==1){const [BX,BY]=iso(BENCH[CATB][0]+.08,BENCH[CATB][1]-.15);SIT.set("B"+CATB,()=>catDraw(BX,BY-14,t,1,-1,true))}
+    if(C.on){if(zoneOf(C.cx)===2)BLOCK.push(nearest(CROSS,C.cy));const [X,Y]=iso(C.cx,C.cy);if(vis(X,Y)){if(C.mode==1){const [BX,BY]=iso(BENCH[CATB][0]+.08,BENCH[CATB][1]-.15);SIT.set("B"+CATB,()=>catDraw(BX,BY-14,t,1,-1,true))}
       else add(C.cx,C.cy,()=>catDraw(X,Y,t,C.mode==0?0:1,C.dir,false),null,40,24);
       if(zoom>=.95)LABS.push([0,"котик",X,Y-(C.mode==1?44:32),"rgba(255,255,255,.92)","#c96f1f",10])}}}
   firstFrame=false;
