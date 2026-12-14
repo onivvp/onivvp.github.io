@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zSn1PiGoMpFsSRHpetd1RdknsneM5Gp9NxtbltjCBUw=' 'sha256-x8rviOc3Sn2u3I6W/NXuWlcp7dqrTDvcDh8FjsFj9mA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://onivvp.goatcounter.com; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZjkIhvWYYC2rvodHmd4CclBsPa7KIt1yVIaiRHdu1Vg=' 'sha256-x8rviOc3Sn2u3I6W/NXuWlcp7dqrTDvcDh8FjsFj9mA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://onivvp.goatcounter.com; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Палм-Сити</title>
@@ -92,9 +92,8 @@ const CITY={
   wish:[["Ёлка и гирлянды к Новому году",2500],["Пляжный бар",4000],["Асфальт на набережной",5000],["Салют на Новый год",6000],["Пирс для рыбаков",8000],["Новый отель на 20 жителей",15000],["Полицейский участок — меньше ограблений",20000],["Ночной клуб",30000]],
   party:Date.parse("2027-01-01T00:00:00+03:00")};
 const CROSS=[-5.2,5.0],BACKX=-0.6;
-// left — сколько жителей уехало (отписалось): их $10 за подписку остаются в казне.
 // robOn — ограбления включены; robFrom — с какого момента считать новые; robbed — уже украдено до паузы.
-const ECON={start:Date.parse("2026-12-13T20:00:00+02:00"),perSub:10,likes:45,sends:3,reposts:1,comments:1,saves:6,left:0,bonus:0,spent:0,robEvery:4*36e5,robOn:false,robFrom:0,robbed:250,RATES:{sub:10,like:1,send:5,repost:10,comment:2,save:5}};
+const ECON={start:Date.parse("2026-12-13T20:00:00+02:00"),perSub:10,likes:45,sends:3,reposts:1,comments:1,saves:6,bonus:0,spent:0,robEvery:4*36e5,robOn:false,robFrom:0,robbed:250,RATES:{sub:10,like:1,send:5,repost:10,comment:2,save:5}};
 
 const cv=document.getElementById('c'),x=cv.getContext('2d');
 const TW=128,TH=64,iso=(gx,gy,z=0)=>[(gx-gy)*TW/2,(gx+gy)*TH/2-z];
@@ -162,7 +161,7 @@ let fast=false,fastBase=0,fastStart=0,hourOverride=null;
 function robbery(k){const t0=ECON.start+k*ECON.robEvery+(H32("rob"+k)%1000)/1000*ECON.robEvery*.6;return {t0,h:H32("h"+k)}}
 let robLocal=null;
 function stolen(now){let n=0;if(ECON.robOn)for(let k=0;;k++){const r=robbery(k);if(r.t0>now)break;if(r.t0>=ECON.robFrom)n++}return ECON.robbed+n*robLoss()}
-const income=()=>(people.length+ECON.left)*ECON.RATES.sub+ECON.likes*ECON.RATES.like+ECON.sends*ECON.RATES.send+ECON.reposts*ECON.RATES.repost+ECON.comments*ECON.RATES.comment+ECON.saves*ECON.RATES.save+ECON.bonus;
+const income=()=>people.length*ECON.RATES.sub+ECON.likes*ECON.RATES.like+ECON.sends*ECON.RATES.send+ECON.reposts*ECON.RATES.repost+ECON.comments*ECON.RATES.comment+ECON.saves*ECON.RATES.save+ECON.bonus;
 const robLoss=()=>Math.max(50,Math.round(income()*.03/10)*10);
 const cashNow=()=>income()-ECON.spent-stolen(Date.now())-(robLocal&&Date.now()>=robLocal.t0+1500?robLoss():0);
 const gameHour=()=>((Date.now()/75e3+10)%24+24)%24;
