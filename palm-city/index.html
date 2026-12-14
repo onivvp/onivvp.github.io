@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nGsD6nbuo9uQO4fxtC+E6GAe/7IIUR4xMeChl6eqBTQ=' 'sha256-x8rviOc3Sn2u3I6W/NXuWlcp7dqrTDvcDh8FjsFj9mA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://onivvp.goatcounter.com; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Rn5cPJYNbINP94FtlYxd+B80pZ4cuwuT+3fIu7qJXqA=' 'sha256-x8rviOc3Sn2u3I6W/NXuWlcp7dqrTDvcDh8FjsFj9mA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://onivvp.goatcounter.com; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Палм-Сити</title>
@@ -486,8 +486,11 @@ function stepCars(dt,now){
 // ===== ходьба по маршруту: через проходы между домами и по переходам =====
 const zoneOf=g=>g<1.95?0:g<2.45?1:g<3.95?2:3;
 const nearest=(a,v)=>a.reduce((b,c)=>Math.abs(c-v)<Math.abs(b-v)?c:b,a[0]);
-function waypoint(cx,cy,tx,ty){const zc=zoneOf(cx),zt=zoneOf(tx);if(zc===zt)return [tx,ty];
-  if(zc===0){const g=nearest(GAPS,ty);if(Math.abs(cy-g)>.12)return [Math.min(cx,BACKX),g];return [2.2,g]}
+function waypoint(cx,cy,tx,ty){const zc=zoneOf(cx),zt=zoneOf(tx);
+  // в полосе домов ходят только по проходу: сначала до задней линии за домами, потом вдоль неё
+  if(zc===0&&zt===0){if(cx>BACKX+.05&&Math.abs(ty-cy)>.3)return [BACKX,cy];if(tx>BACKX+.05&&Math.abs(ty-cy)>.3)return [BACKX,ty]}
+  if(zc===zt)return [tx,ty];
+  if(zc===0){const g=nearest(GAPS,ty);if(Math.abs(cy-g)>.12)return cx>BACKX+.05?[BACKX,cy]:[Math.min(cx,BACKX),g];return [2.2,g]}
   if(zc===2)return [zt===3?4.25:2.2,cy];
   const c=nearest(CROSS,(cy+ty)/2);
   if(zt===0){if(zc===3){if(Math.abs(cy-c)>.12)return [4.25,c];return [2.2,c]}const g=nearest(GAPS,cy);if(Math.abs(cy-g)>.12)return [2.2,g];return [BACKX,g]}
@@ -779,7 +782,7 @@ $('wx').onclick=()=>$('wish').classList.remove('on');
 if(location.protocol==='file:')window.PC={stories:()=>[...STORY.entries()],
   cam:(gx,gy,z)=>{const [X,Y]=iso(gx,gy);cam.x=X;cam.y=Y;zoom=z;fly=null},
   pick:n=>{const p=people.find(q=>q.n===n);if(p)choose(p)},close:()=>{close();$('wish').classList.remove('on')},wish:()=>$('wbtn').click(),
-  outNames:()=>people.filter(p=>p.onmap&&p.out&&zoneOf(p.cx)>=1).map(p=>[p.n,p.cx,p.cy,p.act]),
+  allPos:()=>people.filter(p=>p.onmap).map(p=>[p.n,p.cx,p.cy]),outNames:()=>people.filter(p=>p.onmap&&p.out&&zoneOf(p.cx)>=1).map(p=>[p.n,p.cx,p.cy,p.act]),
   construct:(gy,g,name)=>{let o=houses.find(h=>h.temp);if(!o){o={ty:"deco",gx:2.0-2.4,gy,w:2.4,d:2.4,h:160,name,col:"#ffd27a",trim:"#ff5fa2",cap:20,occ:0,pool:false,sign:true,seed:H32(name),temp:true};houses.push(o)}o.grow=g},
   say:(t,c)=>{let el=$('say');if(!el){el=document.createElement('div');el.id='say';el.style.cssText="position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:5;font:800 34px Rubik,sans-serif;color:#fff;padding:12px 22px;border-radius:20px;text-align:center;max-width:90%;line-height:1.15";document.body.append(el)}el.style.display=t?"block":"none";el.textContent=t||"";el.style.background=c||"#ff5fa2"},
   ui:v=>{for(const id of['snd'])$(id).style.display=v?'':'none';document.querySelector('.hint').style.display=v?'':'none'},
