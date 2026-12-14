@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1J3FAOzmY+F2C3S0mHAAPqxyKCwyRon3u8iNFEkmx9Q=' 'sha256-x8rviOc3Sn2u3I6W/NXuWlcp7dqrTDvcDh8FjsFj9mA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://onivvp.goatcounter.com; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-X/gTtzRXO/6v9pZgKBnq7qLr5Y4JIq/HGHf5QVPuakY=' 'sha256-x8rviOc3Sn2u3I6W/NXuWlcp7dqrTDvcDh8FjsFj9mA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://onivvp.goatcounter.com; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Палм-Сити</title>
@@ -89,13 +89,13 @@ const REAL = [
 // ===== экономика серии =====
 // ===== что построено и что можно построить (меняется по итогам голосований) =====
 const CITY={
-  built:[{ty:"motel",gy:-7.2,w:1.9,d:3.4,h:72,name:"отель «Фламинго»",pal:0},{ty:"house",gy:-2.9,w:1.6,d:1.7,h:50,name:"вилла «Ракушка»",pal:1}],
-  lots:[0.4,3.6,6.8],
-  wish:[["Ёлка и гирлянды к Новому году",2500],["Пляжный бар",4000],["Асфальт на набережной",5000],["Салют на Новый год",6000],["Пирс для рыбаков",8000],["Новый отель на 20 жителей",15000],["Полицейский участок — меньше ограблений",20000],["Ночной клуб",30000]],
+  built:[{ty:"motel",gy:-7.2,w:1.9,d:3.4,h:72,name:"отель «Фламинго»",pal:0},{ty:"house",gy:-2.9,w:1.6,d:1.7,h:50,name:"вилла «Ракушка»",pal:1},{ty:"hotel",gy:0.4,w:2.4,d:8.8,h:150,name:"отель «Гранд Пальма»",pal:5}],
+  lots:[],
+  wish:[["Ёлка и гирлянды к Новому году",2500],["Пляжный бар",4000],["Асфальт на набережной",5000],["Салют на Новый год",6000],["Пирс для рыбаков",8000],["Полицейский участок — меньше ограблений",20000],["Ночной клуб",30000]],
   party:Date.parse("2027-01-01T00:00:00+03:00")};
 const CROSS=[-5.2,5.0],BACKX=-0.6;
 // robOn — ограбления включены; robFrom — с какого момента считать новые; robbed — уже украдено до паузы.
-const ECON={start:Date.parse("2026-12-13T20:00:00+02:00"),perSub:10,likes:77,sends:7,reposts:1,comments:4,saves:8,bonus:0,spent:0,robEvery:4*36e5,robOn:false,robFrom:0,robbed:250,RATES:{sub:10,like:1,send:5,repost:10,comment:2,save:5}};
+const ECON={start:Date.parse("2026-12-13T20:00:00+02:00"),perSub:10,likes:77,sends:7,reposts:1,comments:4,saves:8,bonus:0,spent:0,loan:15000,robEvery:4*36e5,robOn:false,robFrom:0,robbed:250,RATES:{sub:10,like:1,send:5,repost:10,comment:2,save:5}};
 
 const cv=document.getElementById('c'),X0=cv.getContext('2d');let x=X0,OFF=null,OFF2=null;
 const TW=128,TH=64,iso=(gx,gy,z=0)=>[(gx-gy)*TW/2,(gx+gy)*TH/2-z];
@@ -141,7 +141,7 @@ function build(list){
     const z=h%20,zone=z<6?2.2:z<12?4.25:z<19?5.2+(h%7)*.2:BACKX,rest=(h>>>9)%3==0;
     return {n,pl,ho,apt:ho.occ,h,zone,rest,base:Math.max(-14,Math.min(16,ho.gy+ho.d/2+((h>>>4)%5-2)*.6)),amp:1+(h%6)*.5,sp:.05+(h%9)*.01,ph:(h%1000)/50,onmap:false}});
   for(const p of people)if(p.n===SPOOL.owner){p.ho.occ--;p.ho=SPOOL;p.apt=1;p.base=SPOOL.gy+.6}
-  GAPS.push(Math.max(...lots.map(l=>l.gy+l.d))+.6);
+  
   assignStories(list);if(STORY.has(SPOOL.owner))STORY.set(SPOOL.owner,STORY.get(SPOOL.owner)+" Живёт тюленем в собственном бассейне: днём плещется, а спит прямо в воде.");for(const Q of PETS)if(STORY.has(Q.owner))STORY.set(Q.owner,STORY.get(Q.owner)+" Везде ходит со своей лысой серой кошкой Соней.");document.getElementById('pop').textContent=list.length;
   {const dl=document.getElementById('nicks');dl.replaceChildren(...list.slice(0,2000).map(r=>{const o=document.createElement('option');o.value=r[0];return o}))}
 }
@@ -173,7 +173,7 @@ let robLocal=null;
 function stolen(now){let n=0;if(ECON.robOn)for(let k=0;;k++){const r=robbery(k);if(r.t0>now)break;if(r.t0>=ECON.robFrom)n++}return ECON.robbed+n*robLoss()}
 const income=()=>people.length*ECON.RATES.sub+ECON.likes*ECON.RATES.like+ECON.sends*ECON.RATES.send+ECON.reposts*ECON.RATES.repost+ECON.comments*ECON.RATES.comment+ECON.saves*ECON.RATES.save+ECON.bonus;
 const robLoss=()=>Math.max(50,Math.round(income()*.03/10)*10);
-const cashNow=()=>income()-ECON.spent-stolen(Date.now())-(robLocal&&Date.now()>=robLocal.t0+1500?robLoss():0);
+const cashNow=()=>income()-ECON.spent-ECON.loan-stolen(Date.now())-(robLocal&&Date.now()>=robLocal.t0+1500?robLoss():0);
 const gameHour=()=>((Date.now()/75e3+10)%24+24)%24;
 function mskHour(now){if(hourOverride!=null)return hourOverride;return fast?(fastBase+(now-fastStart)/2500)%24:gameHour()}
 function light(hr){ // 1 = день, 0 = ночь; warm = закат/рассвет
@@ -759,7 +759,7 @@ function frame(now){const t=now/1000,dt=Math.min(.05,(now-(last||now))/1000);las
     lights(nL,LIT.length,nG,GLOW.length)}
   if(ROB&&ROB.e<14){x.save();x.setTransform(1,0,0,1,0,0);x.fillStyle=Math.sin(ROB.e*9)>0?"rgba(255,40,40,.2)":"rgba(40,90,255,.2)";x.fillRect(0,0,cv.width,cv.height);x.restore()}
   robMsg.style.display=ROB&&ROB.e<45?"block":"none";if(ROB)robMsg.textContent=`Ограбление: ${ROB.ho.name}! Из казны унесли $${robLoss()}`+(RS&&RS.st?"\n"+RS.st:"");
-  cashEl.textContent="$"+Math.max(0,cashNow()).toLocaleString("ru-RU");
+  {const c=cashNow();cashEl.textContent=c<0?"долг $"+(-c).toLocaleString("ru-RU"):"$"+c.toLocaleString("ru-RU");cashEl.style.color=c<0?"#ff6b6b":""}
   // выбранный житель поверх домов, подписи
   if(sel&&sel.out&&!sel.mode){person(sel,sel.sx,sel.sy,t,true,true,.6)}
   const showAll=zoom>=.95;
@@ -795,7 +795,7 @@ $('cx').onclick=close;
 $('f').addEventListener('submit',e=>{e.preventDefault();const raw=$('q').value.slice(0,40).trim().replace(/^@/,'').toLowerCase(),q=raw.replace(/[^\p{L}\p{N}._]/gu,'');if(!q||q!==raw){msg.textContent=q?"В нике бывают только буквы, цифры, точка и подчёркивание.":"Введи ник.";msg.style.display='block';return}
   const p=people.find(p=>p.n.toLowerCase()===q)||people.find(p=>p.n.toLowerCase().includes(q));
   if(p){choose(p);$('q').blur()}else{msg.textContent="Такого жителя пока нет. Подпишись на канал — и в следующей серии тебя заселят.";msg.style.display='block';close()}});
-$('wbtn').onclick=()=>{const cash=Math.max(0,cashNow());const R=ECON.RATES;$('wd').textContent=`В казне $${cash.toLocaleString('ru-RU')}. Казну пополняют: подписка $${R.sub}, лайк $${R.like}, отправка другу $${R.send}, репост $${R.repost}, комментарий $${R.comment}, сохранение $${R.save}. Это не весь список — предлагай своё в комментариях под последним роликом, там же голосуем.`;
+$('wbtn').onclick=()=>{const cash=Math.max(0,cashNow());const R=ECON.RATES;$('wd').textContent=`В казне $${cash.toLocaleString('ru-RU')}. Казну пополняют: подписка $${R.sub}, лайк $${R.like}, отправка другу $${R.send}, репост $${R.repost}, комментарий $${R.comment}, сохранение $${R.save}. Город взял кредит $${ECON.loan.toLocaleString("ru-RU")} на отель «Гранд Пальма», чтобы половина жителей переехала из палаток. Пока казна в минусе, каждый лайк и каждая подписка гасят долг. Это не весь список — предлагай своё в комментариях под последним роликом, там же голосуем.`;
   $('wl').replaceChildren(...CITY.wish.map(([n,c])=>{const d=document.createElement('div');d.className='it';const a=document.createElement('div'),s1=document.createElement('span'),s2=document.createElement('span');s1.textContent=n;s2.textContent='$'+c.toLocaleString('ru-RU');a.append(s1,s2);const i=document.createElement('i'),b=document.createElement('b');b.style.width=Math.min(100,cash/c*100)+'%';i.append(b);d.append(a,i);return d}));
   close();$('wish').classList.add('on')};
 $('wx').onclick=()=>$('wish').classList.remove('on');
