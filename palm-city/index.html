@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-X/gTtzRXO/6v9pZgKBnq7qLr5Y4JIq/HGHf5QVPuakY=' 'sha256-x8rviOc3Sn2u3I6W/NXuWlcp7dqrTDvcDh8FjsFj9mA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://onivvp.goatcounter.com; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CtpD0oGHulGJq9fTJsPYWqdTWAwepwQ5IXN7B+/Xv38=' 'sha256-x8rviOc3Sn2u3I6W/NXuWlcp7dqrTDvcDh8FjsFj9mA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://onivvp.goatcounter.com; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Палм-Сити</title>
@@ -132,14 +132,16 @@ function build(list){
   houses=CITY.built.map((b,i)=>{const p=PAL[b.pal%PAL.length];return {...b,gx:2.0-b.w,col:p[0],trim:p[1],cap:Math.max(3,Math.round(b.w*b.d*b.h/45)),occ:0,pool:b.ty=="motel",sign:b.ty=="deco",seed:H32(b.name)}});
   lots=CITY.lots.map(gy=>({gx:2.0-2.4,gy,w:2.4,d:2.4}));
   {const iv=houses.map(h=>[h.gy,h.gy+h.d]).sort((a,b)=>a[0]-b[0]);GAPS=[iv[0][0]-.8];for(let k=0;k<iv.length;k++){const e=iv[k][1],nx=k+1<iv.length?iv[k+1][0]:99;if(nx-e>.6)GAPS.push(Math.min(e+.5,(e+nx)/2))}}
-  const slots=[];for(let gx=-1.4;gx>-7;gx-=1.15)for(let gy=-12;gy<14;gy+=1.15){if(gx<-3.9&&gy>4)continue;slots.push([gx,gy])}
-  slots.sort((a,b)=>Math.abs(b[0])-Math.abs(a[0])||0).reverse();tents=[];
+  // палаточный лагерь: 12 палаток кучкой за бассейном, живут по несколько человек
+  const slots=[];for(const gy of[12.0,13.2,14.4])for(const gx of[1.0,-0.15,-1.3,-2.45])slots.push([gx,gy]);tents=[];
+  const hcap=houses.reduce((a,h)=>a+h.cap,0),per=Math.max(2,Math.ceil(Math.max(0,list.length-hcap)/slots.length));
   let hi=0,tn=0;
   people=list.map(([n,pl])=>{while(hi<houses.length&&houses[hi].occ>=houses[hi].cap)hi++;let ho;
-    if(hi<houses.length){ho=houses[hi]}else{if(!tents.length||tents[tents.length-1].occ>=2){const sl=slots[tents.length%slots.length];tents.push({gx:sl[0],gy:sl[1],w:.8,d:.8,h:30,name:"палатка №"+(tents.length+1),tent:true,occ:0,cap:2,col:["#ff8a4c","#3ec6d8","#ffd34d","#9b7bff","#5bd18b","#ff6fa8"][tents.length%6]})}ho=tents[tents.length-1]}
+    if(hi<houses.length){ho=houses[hi]}else{if(!tents.length||tents[tents.length-1].occ>=per){const sl=slots[tents.length%slots.length];tents.push({gx:sl[0],gy:sl[1],w:.8,d:.8,h:30,name:"палатка №"+(tents.length+1),tent:true,occ:0,cap:per,col:["#ff8a4c","#3ec6d8","#ffd34d","#9b7bff","#5bd18b","#ff6fa8"][tents.length%6]})}ho=tents[tents.length-1]}
     ho.occ++;const h=H32(n);
     const z=h%20,zone=z<6?2.2:z<12?4.25:z<19?5.2+(h%7)*.2:BACKX,rest=(h>>>9)%3==0;
     return {n,pl,ho,apt:ho.occ,h,zone,rest,base:Math.max(-14,Math.min(16,ho.gy+ho.d/2+((h>>>4)%5-2)*.6)),amp:1+(h%6)*.5,sp:.05+(h%9)*.01,ph:(h%1000)/50,onmap:false}});
+  GAPS.push(12.6);
   for(const p of people)if(p.n===SPOOL.owner){p.ho.occ--;p.ho=SPOOL;p.apt=1;p.base=SPOOL.gy+.6}
   
   assignStories(list);if(STORY.has(SPOOL.owner))STORY.set(SPOOL.owner,STORY.get(SPOOL.owner)+" Живёт тюленем в собственном бассейне: днём плещется, а спит прямо в воде.");for(const Q of PETS)if(STORY.has(Q.owner))STORY.set(Q.owner,STORY.get(Q.owner)+" Везде ходит со своей лысой серой кошкой Соней.");document.getElementById('pop').textContent=list.length;
