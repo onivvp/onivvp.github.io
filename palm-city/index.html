@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YFKwaVrUK1WPeJ3Ks6u56lfdRphlpBTMEsfNpU68pqs=' 'sha256-x8rviOc3Sn2u3I6W/NXuWlcp7dqrTDvcDh8FjsFj9mA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://onivvp.goatcounter.com; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1f9nRtq9Xs1SeuVPWRiNACwJZ19HkbLh0gAgTnWr7Cc=' 'sha256-x8rviOc3Sn2u3I6W/NXuWlcp7dqrTDvcDh8FjsFj9mA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://onivvp.goatcounter.com; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Палм-Сити</title>
@@ -280,7 +280,7 @@ const BADM=[[[5.05,6.0],[5.05,8.2]],[[5.0,-14.6],[5.0,-12.4]]];
 const CASTLE=[[7.0,-.45],[7.0,-5.2]];
 const TAN=[[5.1,-7.2],[5.85,2.4],[5.1,10.6],[5.8,-11.0],[5.0,13.8]],TOWC=["#ff5fa2","#33c9c0","#ffd34d","#9b7bff","#ff8a4c"];
 const VEND={n:"shishilov.ivan",gx:4.58,gy:1.15},CART=[4.78,.75,.32,.8],SNACK=[[5.32,.95],[5.32,1.5]],CATB=5;
-const vendWork=hr=>hr>=9&&hr<21,FORCE=new Map();let VP=null,vendAt=false;const CAT={on:false,cx:0,cy:0,dir:1,mode:0};
+const carGo=c=>((Date.now()/1000+(c>0?9:0))%20)<11,vendWork=hr=>hr>=9&&hr<21,FORCE=new Map();let VP=null,vendAt=false;const CAT={on:false,cx:0,cy:0,dir:1,mode:0};
 const GSTAND=[[6.9,-8.5],[7.0,9.2],[6.8,13.4]];
 function gull(X,Y,flap,s=1){const a=Math.sin(flap)*9*s;x.strokeStyle="#ffffff";x.lineWidth=3.2*s;x.lineCap="round";x.lineJoin="round";
   x.beginPath();x.moveTo(X-15*s,Y-a);x.quadraticCurveTo(X-7*s,Y-6*s-a*.4,X,Y);x.quadraticCurveTo(X+7*s,Y-6*s-a*.4,X+15*s,Y-a);x.stroke();
@@ -403,7 +403,8 @@ function cart(gx,gy,t,night,open){const w=CART[2],d=CART[3];
     x.strokeStyle="#bfc4ca";x.lineWidth=2.5;x.beginPath();for(const [a,b] of[[gx,gy],[gx,gy+d],[gx+w,gy],[gx+w,gy+d]]){x.moveTo(...iso(a,b,34));x.lineTo(...iso(a,b,72))}x.stroke();
     const n=6;for(let i=0;i<n;i++){const b0=gy-.08+i*(d+.16)/n,b1=b0+(d+.16)/n;P([iso(gx-.1,b0,74),iso(gx+w+.12,b0,74),iso(gx+w+.12,b1,74),iso(gx-.1,b1,74)],i%2?"#ffffff":"#e84545");P([iso(gx+w+.12,b0,74),iso(gx+w+.12,b1,74),iso(gx+w+.12,b1,66),iso(gx+w+.12,b0,66)],i%2?"#e9e9e9":"#c93a3a")}
     if(night>0){const [X,Y]=iso(gx+w/2,gy+d/2,60);GLOW.push([X,Y,70,"#ffd98a"])}}
-  else{prism(gx+.02,gy-.02,.16,d+.04,6,35,"#e84545","#c93a3a","#a83030")}}
+  else{prism(gx+.02,gy-.02,.16,d+.04,6,35,"#e84545","#c93a3a","#a83030");
+    {const [X,Y]=iso(gx+w,gy+d/2,44);x.save();x.translate(X,Y);x.transform(1,-.5,0,1,0,0);x.fillStyle="#ffffff";x.strokeStyle="#c93a3a";x.lineWidth=2;x.fillRect(-24,-9,48,15);x.strokeRect(-24,-9,48,15);x.fillStyle="#c93a3a";x.font="800 8px Rubik,sans-serif";x.textAlign="center";x.fillText("ЗАКРЫТО",0,1.5);x.restore()}}}
 function catDraw(X,Y,t,mode,dir,plate){
   if(plate){x.fillStyle="#ffffff";x.beginPath();x.ellipse(X+(dir<0?-15:15),Y-1,7,3,0,0,7);x.fill();x.fillStyle="#ff9a52";x.beginPath();x.ellipse(X+(dir<0?-15:15),Y-2.5,4,1.8,0,0,7);x.fill()}
   x.save();x.translate(X,Y);x.scale(dir<0?-1:1,1);const O="#f29a38",D="#c96f1f",Lt="#ffd7a0";x.lineCap="round";
@@ -469,13 +470,14 @@ function steer(c){ // объезд для машины грабителя и п�
   const want=(ahead<3.4||c.forceOpp)&&onc>10;
   if(c.tx===LANE_OPP){if((onc<7||(!want&&ahead>1.9))&&!side)c.tx=LANE_OWN}else if(want&&c.s>.5)c.tx=LANE_OPP}
 function stepCars(dt,now){
-  if(now>nextCar){if(Date.now()>noSpawn){const dir=Math.random()<.5?1:-1,sy=dir>0?-68:68;if(!cars.some(c=>c.dir===dir&&Math.abs(c.gy-sy)<4)){const v0=3+Math.random()*2.5;cars.push({gx:dir>0?2.65:3.35,gy:sy,dir,v0,s:v0,col:CARC[Math.floor(Math.random()*CARC.length)],ty:["sedan","sedan","taxi","conv","van","sport"][Math.floor(Math.random()*6)]})}}nextCar=now+6000+Math.random()*9000}
+  if(now>nextCar){if(Date.now()>noSpawn){const dir=Math.random()<.5?1:-1,sy=dir>0?-68:68;if(!cars.some(c=>c.dir===dir&&Math.abs(c.gy-sy)<4)&&cars.filter(c=>c.dir===dir).length<7){const v0=3+Math.random()*2.5;cars.push({gx:dir>0?2.65:3.35,gy:sy,dir,v0,s:v0,col:CARC[Math.floor(Math.random()*CARC.length)],ty:["sedan","sedan","taxi","conv","van","sport"][Math.floor(Math.random()*6)]})}}nextCar=now+6000+Math.random()*9000}
   for(const c of cars){if(c.loaded){const o=c.cargoOf;c.gx=o.gx;c.gy=o.gy+(o.dir<0?.32:-.32);c.dir=o.dir;c.z=10;continue}
     if(c.crashed||c.hold)continue;let g=99;const Lc=carLen(c);
     if(c.sc)steer(c);
     for(const o of cars)if(o!==c&&!o.loaded&&Math.abs(o.gx-c.gx)<.45){const d=(o.gy-c.gy)*c.dir;if(d<=0)continue;const need=(Lc+carLen(o))/2+.45;g=Math.min(g,o.dir===c.dir&&!o.crashed?d-need:d-need-1.2)}
     if(c.sc){const mx=c.gx+.25;for(const p of people)if(p.onmap&&Math.abs(p.cx-mx)<.5){const d=(p.cy-c.gy)*c.dir-Lc/2;if(d>-.2&&d<3)g=Math.min(g,d-.35)}}
-    else for(const cw of BLOCK){const d=(cw-c.gy)*c.dir;if(d>.5&&d<5)g=Math.min(g,d-1.1)}
+    else{const gCar=g;for(const cw of BLOCK){const d=(cw-c.gy)*c.dir;if(d>.5&&d<5)g=Math.min(g,d-1.1)}
+      for(const cw of CROSS){const d=(cw-c.gy)*c.dir;if(d>.3&&d<6&&gCar<d+1.0)g=Math.min(g,d-1.1)}}
     if(c.dir>0)for(const cw of RBLOCK){const d=(cw-c.gy)*c.dir;if(d>.5&&d<5)g=Math.min(g,d-1.1)}
     if(c.stopAt!=null)g=Math.min(g,(c.stopAt-c.gy)*c.dir);
     const want=g<.25?0:Math.min(c.v0,g*1.8),acc=c.sc?6:3;c.s+=Math.max(-9*dt,Math.min(acc*dt,want-c.s));if(c.s<0)c.s=0;c.gy+=c.s*c.dir*dt;
@@ -601,16 +603,15 @@ function frame(now){const t=now/1000,dt=Math.min(.05,(now-(last||now))/1000);las
         if(act=="swim"){tx=8.05+(p.h%5)*.12;ty=Math.max(-14,Math.min(15,ty))}}
       if(!p.onmap){p.onmap=true;if(firstFrame){p.cx=tx;p.cy=ty}else[p.cx,p.cy]=door(p)}}
     else{if(!p.onmap){p.out=false;if(isV)vendAt=false;continue}[tx,ty]=door(p)}
-    p.hold=false;if(SCN.length&&p.onmap){const z=zoneOf(p.cx);if(z!==2){const [wx]=waypoint(p.cx,p.cy,tx,ty);if((z<=1&&wx>=2.45)||(z===3&&wx<3.95))p.hold=SCN.some(c=>Math.abs(c.gy-p.cy)<5)}}
+    p.hold=false;let cross=false;if(p.onmap){const z=zoneOf(p.cx);if(z!==2){const [wx,wy]=waypoint(p.cx,p.cy,tx,ty);if((z<=1&&wx>=2.45)||(z===3&&wx<3.95)){cross=true;
+      p.hold=(SCN.length&&SCN.some(c=>Math.abs(c.gy-p.cy)<5))||carGo(wy)||cars.some(c=>!c.loaded&&Math.abs(c.gy-wy)<carLen(c)/2+.45)}}}
     const ox=p.cx,oy=p.cy;
     const there=p.hold?false:walkTo(p,tx,ty,dt,act=="jog"?1.4:isV?.5:.6);
     if(isV){const dx=p.cx-ox,dy=p.cy-oy,d=Math.hypot(dx,dy);if(d>1e-5){p.hx=dx/d;p.hy=dy/d}}
     if(!want&&there){p.onmap=false;p.out=false;if(isV)vendAt=false;continue}
     p.out=true;if(!there)mode=0;if(isV)vendAt=mode==5;
-    const gx=p.cx,gy=p.cy;if(zoneOf(gx)>=1&&zoneOf(gx)<=3){for(const c of CROSS)if(Math.abs(gy-c)<.6&&gx>2.05&&gx<4.35)BLOCK.push(c)}
+    const gx=p.cx,gy=p.cy;if(!p.hold&&(zoneOf(gx)===2||cross)){for(const c of CROSS)if(Math.abs(gy-c)<.6&&gx>2.05&&gx<4.35)BLOCK.push(c)}
     const [X,Y]=mode==2?iso(gx+.08,gy):iso(gx,gy);p.sx=X;p.sy=Y-(mode==1?6:mode==8?14:0);p.mode=mode;p.act=act;
-    if(isV){if(mode==5)add(0,0,()=>cart(CART[0],CART[1],t,night,true),[CART[0],CART[1],CART[2],CART[3]],90);
-      else if(p.out){const cx=gx+(p.hx||0)*.55,cy=gy+(p.hy||0)*.55;add(0,0,()=>cart(cx-.16,cy-.4,t,night,false),[cx-.16,cy-.4,.32,.8],60)}}
     if(!vis(X,Y))continue;out.push(p);
     const hi=p===sel,moving=!p.hold&&(!there||act=="walk"||act=="jog");
     if(mode==1)SIT.set(p.spot,()=>lying(p,gx,gy,t));
@@ -640,13 +641,15 @@ function frame(now){const t=now/1000,dt=Math.min(.05,(now-(last||now))/1000);las
       else{const dx=BX>AX?1:-1;x.fillStyle="#ffffff";x.beginPath();x.moveTo(X,Y-H);x.lineTo(X-dx*8,Y-H-4);x.lineTo(X-dx*8,Y-H+4);x.closePath();x.fill();x.fillStyle="#e84545";x.beginPath();x.arc(X+dx*1.5,Y-H,2.2,0,7);x.fill()}})};
   flight(VOL.filter(q=>q.mode==6),1.35,120,"ball","v");BAD.forEach((c,k)=>flight(c.filter(q=>q.mode==6),1.05,75,"shuttle","b"+k));
   // рыжий кот: ходит за хозяином тележки, на работе сидит на лавке со своей тарелкой
+  {const [X,Y]=iso(CART[0],CART[1]);if(vis(X,Y)){const op=vendAt;add(0,0,()=>cart(CART[0],CART[1],t,night,op),[CART[0],CART[1],CART[2],CART[3]],90)}}
   if(VP){const v=VP,C=CAT;
     if(v.onmap){let tx,ty,seat=0;
       if(v.mode==5){const ph=Math.floor((t+7)/40)%3;if(ph<2){tx=BENCH[CATB][0]+.08;ty=BENCH[CATB][1]-.2;seat=1}else{tx=4.66;ty=1.62;seat=2}}else{tx=v.cx;ty=v.cy}
       if(!C.on){C.on=true;if(firstFrame){C.cx=tx;C.cy=ty}else[C.cx,C.cy]=door(v)}
-      const d=Math.hypot(tx-C.cx,ty-C.cy),ox=C.cx,oy=C.cy;let th=!seat&&d<=.45;
-      if(!th)th=walkTo(C,tx,ty,dt,seat?.7:d>1.2?1.0:.62);const mv=Math.abs(C.cx-ox)+Math.abs(C.cy-oy);if(mv>1e-5)C.dir=(C.cx-ox)-(C.cy-oy)>0?1:-1;
-      C.mode=mv>1e-5?0:seat==1&&th?1:2}
+      const d=Math.hypot(tx-C.cx,ty-C.cy),ox=C.cx,oy=C.cy;if(!seat){if(C.fol&&d<.4)C.fol=false;else if(!C.fol&&d>.85)C.fol=true}
+      let th=!seat&&!C.fol;if(!th)th=walkTo(C,tx,ty,dt,seat?.7:d>1.4?.9:.55);const mv=Math.abs(C.cx-ox)+Math.abs(C.cy-oy);
+      if(mv>1e-5){C.dir=(C.cx-ox)-(C.cy-oy)>0?1:-1;C.still=0}else C.still=(C.still||0)+dt;
+      C.mode=C.still<.35?0:seat==1&&th?1:2}
     else if(C.on){const [a,b]=door(v),ox=C.cx,oy=C.cy;if(walkTo(C,a,b,dt,.7))C.on=false;if(Math.abs(C.cx-ox)+Math.abs(C.cy-oy)>1e-5)C.dir=(C.cx-ox)-(C.cy-oy)>0?1:-1;C.mode=0}
     if(C.on){const [X,Y]=iso(C.cx,C.cy);if(vis(X,Y)){if(C.mode==1){const [BX,BY]=iso(BENCH[CATB][0]+.08,BENCH[CATB][1]-.15);SIT.set("B"+CATB,()=>catDraw(BX,BY-14,t,1,-1,true))}
       else add(C.cx,C.cy,()=>catDraw(X,Y,t,C.mode==0?0:1,C.dir,false),null,40,24);
@@ -699,7 +702,8 @@ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(
 cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const prev=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
   if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(!drag.d0)drag.d0=d;zoom=Math.max(.3,Math.min(2.4,drag.z0*d/drag.d0));drag.moved=99;return}
   const dx=e.clientX-prev[0],dy=e.clientY-prev[1];drag.moved+=Math.abs(dx)+Math.abs(dy);cam.x-=dx/zoom;cam.y-=dy/zoom});
-cv.addEventListener('pointerup',e=>{pts.delete(e.pointerId);if(drag&&drag.moved<6)tap(e.clientX,e.clientY);if(!pts.size)drag=null});
+let gz0=1;for(const [ev,fn] of [['gesturestart',e=>{e.preventDefault();gz0=zoom}],['gesturechange',e=>{e.preventDefault();zoom=Math.max(.3,Math.min(2.4,gz0*e.scale))}],['gestureend',e=>e.preventDefault()]])document.addEventListener(ev,fn,{passive:false});
+cv.addEventListener('pointerup',e=>{pts.delete(e.pointerId);if(drag&&drag.moved<10)tap(e.clientX,e.clientY);if(!pts.size)drag=null});
 cv.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);if(!pts.size)drag=null});
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.3,Math.min(2.4,zoom*Math.exp(-e.deltaY*.0015)))},{passive:false});
 function tap(cx,cy){const wx=cam.x+(cx-W/2)/zoom,wy=cam.y+(cy-Hh/2)/zoom;let best=null,bd=34/Math.min(1,zoom);
