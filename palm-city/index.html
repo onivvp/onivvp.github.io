@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1f9nRtq9Xs1SeuVPWRiNACwJZ19HkbLh0gAgTnWr7Cc=' 'sha256-x8rviOc3Sn2u3I6W/NXuWlcp7dqrTDvcDh8FjsFj9mA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://onivvp.goatcounter.com; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nGsD6nbuo9uQO4fxtC+E6GAe/7IIUR4xMeChl6eqBTQ=' 'sha256-x8rviOc3Sn2u3I6W/NXuWlcp7dqrTDvcDh8FjsFj9mA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://onivvp.goatcounter.com; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Палм-Сити</title>
@@ -96,7 +96,7 @@ const CROSS=[-5.2,5.0],BACKX=-0.6;
 // robOn — ограбления включены; robFrom — с какого момента считать новые; robbed — уже украдено до паузы.
 const ECON={start:Date.parse("2026-12-13T20:00:00+02:00"),perSub:10,likes:46,sends:3,reposts:1,comments:2,saves:7,bonus:0,spent:0,robEvery:4*36e5,robOn:false,robFrom:0,robbed:250,RATES:{sub:10,like:1,send:5,repost:10,comment:2,save:5}};
 
-const cv=document.getElementById('c'),x=cv.getContext('2d');
+const cv=document.getElementById('c'),X0=cv.getContext('2d');let x=X0,OFF=null,OFF2=null;
 const TW=128,TH=64,iso=(gx,gy,z=0)=>[(gx-gy)*TW/2,(gx+gy)*TH/2-z];
 const H32=s=>{let h=2166136261;for(const ch of String(s)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
 const R=(seed=>()=>(seed=Math.imul(seed^seed>>>15,2246822507)+0x9e3779b9>>>0)/4294967296);
@@ -553,7 +553,7 @@ function frame(now){const t=now/1000,dt=Math.min(.05,(now-(last||now))/1000);las
   stepCars(dt,now);
   if(fly){const k=Math.min(1,(now-fly.t0)/900),e=k<.5?2*k*k:1-(-2*k+2)**2/2;cam.x=fly.a.x+(fly.b.x-fly.a.x)*e;cam.y=fly.a.y+(fly.b.y-fly.a.y)*e;zoom=fly.za+(fly.zb-fly.za)*e;if(k>=1)fly=null}
   if(sel&&!fly&&!drag&&sel.out&&sel.cx!=null){const [X,Y]=iso(sel.cx,sel.cy);cam.x+=(X-cam.x)*.08;cam.y+=(Y-40-cam.y)*.08}
-  x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);
+  x=X0;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);
   x.setTransform(dpr*zoom,0,0,dpr*zoom,dpr*(W/2-cam.x*zoom),dpr*(Hh/2-cam.y*zoom));
   const vx0=cam.x-W/2/zoom-200,vx1=cam.x+W/2/zoom+200,vy0=cam.y-Hh/2/zoom-200,vy1=cam.y+Hh/2/zoom+400;
   const vis=(X,Y)=>X>vx0&&X<vx1&&Y>vy0&&Y<vy1;
@@ -671,19 +671,27 @@ function frame(now){const t=now/1000,dt=Math.min(.05,(now-(last||now))/1000);las
       let bi=0;for(let q=1;q<ready.length;q++)if(L[ready[q]].k<L[ready[bi]].k)bi=q;const i=ready.splice(bi,1)[0];if(done[i])continue;done[i]=true;res.push(L[i]);for(const j of adj[i])if(!done[j]&&--deg[j]===0)ready.push(j)}
     return res};
   const back=order(objs.filter(o=>!front(o))),fr=order(objs.filter(o=>front(o)));
-  for(const o of back)o.f();for(const o of fr)o.f();for(const f of FX)f();
+  const dark=night>0||warm>0,tint=`rgba(${255-night*175|0},${255-night*170-warm*40|0},${255-night*110-warm*90|0},1)`;
+  const lights=(l0,l1,g0,g1)=>{if(night<=.05)return;x.globalCompositeOperation="source-over";x.globalAlpha=Math.min(1,night*1.4);for(let i=l0;i<l1;i++)P(LIT[i],"#ffd970");x.globalAlpha=1;
+    x.globalCompositeOperation="lighter";for(let i=g0;i<g1;i++){const [X,Y,r,c]=GLOW[i];const g=x.createRadialGradient(X,Y,0,X,Y,r);const a=Math.min(1,night*1.2)*.55;g.addColorStop(0,c+Math.round(a*255).toString(16).padStart(2,"0"));g.addColorStop(1,c+"00");x.fillStyle=g;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+    x.globalCompositeOperation="source-over"};
+  for(const o of back)o.f();
+  const nL=LIT.length,nG=GLOW.length;
+  // ночью: дальний план (дома, палатки) темнеет, в окнах загорается свет, а прохожие и машины рисуются отдельным слоем поверх него
+  if(dark){const M=X0.getTransform();X0.save();X0.setTransform(1,0,0,1,0,0);X0.globalCompositeOperation="multiply";X0.fillStyle=tint;X0.fillRect(0,0,cv.width,cv.height);X0.restore();
+    lights(0,nL,0,nG);
+    if(!OFF||OFF.width!==cv.width||OFF.height!==cv.height){OFF=document.createElement('canvas');OFF2=document.createElement('canvas');OFF.width=OFF2.width=cv.width;OFF.height=OFF2.height=cv.height}
+    x=OFF.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,OFF.width,OFF.height);x.setTransform(M)}
+  for(const o of fr)o.f();for(const f of FX)f();
   if(day>.25)for(const g of GULLS){const a=t*g.sp+g.ph,gx=g.cx+Math.cos(a)*g.rx,gy=g.cy+Math.sin(a)*g.ry,[X,Y]=iso(gx,gy),[SX,SY]=[X,Y];if(!vis(X,Y))continue;x.fillStyle="rgba(0,0,0,.1)";x.beginPath();x.ellipse(SX,SY,9,3,0,0,7);x.fill();gull(X,Y-g.z,t*7+g.ph*3,1)}
   for(const [k,arr] of CHATP){if(arr.length<2)continue;const X=arr.reduce((a,b)=>a+b[0],0)/arr.length,Y=Math.min(...arr.map(a=>a[1]))-78;const ph=Math.floor((t+k*1.7)/2.2)%4;if(ph==3)continue;
     const txt=["бла-бла-бла","ха-ха-ха","да ладно?!"][(Math.floor((t+k*1.7)/8.8)+k)%3];x.font="700 14px Rubik,sans-serif";const w=x.measureText(txt).width+20;
     x.fillStyle="rgba(255,255,255,.95)";rr(X-w/2,Y-22,w,28,14);x.fill();x.beginPath();x.moveTo(X-4,Y+5);x.lineTo(X+6,Y+5);x.lineTo(X-2,Y+14);x.closePath();x.fill();
     x.fillStyle="#1d2130";x.textAlign="center";x.fillText(ph==0?txt.slice(0,Math.ceil(txt.length/2)):txt,X,Y-3)}
-  // ночь
-  x.save();x.setTransform(1,0,0,1,0,0);
-  if(night>0||warm>0){x.globalCompositeOperation="multiply";x.fillStyle=`rgba(${255-night*175|0},${255-night*170-warm*40|0},${255-night*110-warm*90|0},1)`;x.fillRect(0,0,cv.width,cv.height)}
-  x.restore();
-  if(night>.05){x.globalCompositeOperation="source-over";x.globalAlpha=Math.min(1,night*1.4);for(const p of LIT)P(p,"#ffd970");x.globalAlpha=1;
-    x.globalCompositeOperation="lighter";for(const [X,Y,r,c] of GLOW){const g=x.createRadialGradient(X,Y,0,X,Y,r);const a=Math.min(1,night*1.2)*.55;g.addColorStop(0,c+Math.round(a*255).toString(16).padStart(2,"0"));g.addColorStop(1,c+"00");x.fillStyle=g;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
-    x.globalCompositeOperation="source-over"}
+  if(dark){const o2=OFF2.getContext('2d');o2.setTransform(1,0,0,1,0,0);o2.clearRect(0,0,OFF2.width,OFF2.height);o2.drawImage(OFF,0,0);
+    x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation="multiply";x.fillStyle=tint;x.fillRect(0,0,OFF.width,OFF.height);x.globalCompositeOperation="destination-in";x.drawImage(OFF2,0,0);x.restore();
+    const M=x.getTransform();x=X0;X0.save();X0.setTransform(1,0,0,1,0,0);X0.drawImage(OFF,0,0);X0.restore();X0.setTransform(M);
+    lights(nL,LIT.length,nG,GLOW.length)}
   if(ROB&&ROB.e<14){x.save();x.setTransform(1,0,0,1,0,0);x.fillStyle=Math.sin(ROB.e*9)>0?"rgba(255,40,40,.2)":"rgba(40,90,255,.2)";x.fillRect(0,0,cv.width,cv.height);x.restore()}
   robMsg.style.display=ROB&&ROB.e<45?"block":"none";if(ROB)robMsg.textContent=`Ограбление: ${ROB.ho.name}! Из казны унесли $${robLoss()}`+(RS&&RS.st?"\n"+RS.st:"");
   cashEl.textContent="$"+Math.max(0,cashNow()).toLocaleString("ru-RU");
