@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-c9T6EhBD23d3l1U62zaN1zbWIX11FdRdGopBlqlrgkU=' 'sha256-x8rviOc3Sn2u3I6W/NXuWlcp7dqrTDvcDh8FjsFj9mA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://onivvp.goatcounter.com; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sgGTsjJxbYtSY5m/RSCy7PGpETTZtjWqjZn81exknko=' 'sha256-x8rviOc3Sn2u3I6W/NXuWlcp7dqrTDvcDh8FjsFj9mA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://onivvp.goatcounter.com; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Палм-Сити</title>
@@ -638,7 +638,8 @@ function frame(now){const t=now/1000,dt=Math.min(.05,(now-(last||now))/1000);las
   LOUNGE.forEach(([gx,gy],k)=>{const [X,Y]=iso(gx,gy);if(vis(X,Y))add(0,0,()=>{lounger(gx,gy);const f=SIT.get("L"+k);if(f)f()},[gx-.08,gy-.3,.32,.66],60)});
   BENCH.forEach(([gx,gy],k)=>{const [X,Y]=iso(gx,gy);if(vis(X,Y))add(0,0,()=>{bench(gx,gy);const f=SIT.get("B"+k);if(f)f()},[gx-.06,gy-.4,.3,.82],80)});
   for(const l of LAMPS){const [X,Y]=iso(l[0],l[1]);if(vis(X,Y))add(l[0],l[1],()=>lamp(l[0],l[1],night))}
-  for(const h of houses){const [X,Y]=iso(h.gx+h.w,h.gy+h.d);if(vis(X,Y)||vis(X,Y-h.h))add(0,0,()=>house(h,t,night,sel&&sel.ho===h&&!sel.out),[h.gx,h.gy,h.w,h.d],h.h+60)}
+  for(const h of houses){const pts=[iso(h.gx,h.gy),iso(h.gx+h.w,h.gy),iso(h.gx+h.w,h.gy+h.d),iso(h.gx,h.gy+h.d)],xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]);
+    if(Math.max(...xs)>vx0&&Math.min(...xs)<vx1&&Math.max(...ys)>vy0&&Math.min(...ys)-h.h-120<vy1)add(0,0,()=>house(h,t,night,sel&&sel.ho===h&&!sel.out),[h.gx,h.gy,h.w,h.d],h.h+60)}
   for(const o of lots){const [X,Y]=iso(o.gx,o.gy);if(vis(X,Y))add(o.gx+o.w,o.gy+o.d,()=>lot(o))}
   for(const tt of tents){const [X,Y]=iso(tt.gx,tt.gy);if(vis(X,Y))add(0,0,()=>tent(tt,night),[tt.gx,tt.gy,tt.w,tt.d],40)}
   {const [X,Y]=iso(9.1,-1);if(vis(X,Y))add(99,0,()=>citySign())}
