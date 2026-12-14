@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nmIec0ixwR7NuXLlPSGauSfX8ONixpL/EsYCIeE9tPY=' 'sha256-x8rviOc3Sn2u3I6W/NXuWlcp7dqrTDvcDh8FjsFj9mA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://onivvp.goatcounter.com; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1J3FAOzmY+F2C3S0mHAAPqxyKCwyRon3u8iNFEkmx9Q=' 'sha256-x8rviOc3Sn2u3I6W/NXuWlcp7dqrTDvcDh8FjsFj9mA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://onivvp.goatcounter.com; media-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Палм-Сити</title>
@@ -456,28 +456,33 @@ function vnet(){const a=iso(4.75,-3.3),b=iso(5.75,-3.3);x.strokeStyle="#6b6f78";
   x.strokeStyle="rgba(255,255,255,.8)";x.lineWidth=1;x.beginPath();for(let k=0;k<=12;k++){const u=k/12,X=a[0]+(b[0]-a[0])*u,Y=a[1]+(b[1]-a[1])*u;x.moveTo(X,Y-44);x.lineTo(X,Y-28)}for(const z of[44,36,28]){x.moveTo(a[0],a[1]-z);x.lineTo(b[0],b[1]-z)}x.stroke();
   x.strokeStyle="#ffffff";x.lineWidth=2.5;x.beginPath();x.moveTo(a[0],a[1]-44);x.lineTo(b[0],b[1]-44);x.stroke()}
 function racket(X,Y,t,h,up){const ax=X+10,ay=Y-(up?38:26);x.strokeStyle="#333";x.lineWidth=2;x.beginPath();x.moveTo(X+9,Y-22);x.lineTo(ax+3,ay-6);x.stroke();x.strokeStyle="#2f80ed";x.lineWidth=2;x.beginPath();x.ellipse(ax+5,ay-12,5,7,.3,0,7);x.stroke()}
-function sealDraw(X,Y,t,pose,hi,dir=1){const B="#8e9aa6",BL="#c9d2da",DK="#6f7b87";
+function sealDraw(X,Y,t,pose,hi,dir=1){const B="#8e9aa6",BL="#cfd7de",DK="#6f7b87";
+  // круглая плоская морда анфас: глаза-бусины, щёчки с точками усов, маленький нос
+  const face=(hx,hy,r,sleep)=>{x.fillStyle=B;x.beginPath();x.arc(hx,hy,r,0,7);x.fill();
+    const e=r*.42,ey=hy-r*.18;x.fillStyle="#1d2130";
+    if(sleep){x.lineWidth=1.2;x.strokeStyle="#1d2130";for(const s of[-1,1]){x.beginPath();x.arc(hx+s*e,ey,r*.2,.2,Math.PI-.2);x.stroke()}}
+    else{for(const s of[-1,1]){x.beginPath();x.arc(hx+s*e,ey,r*.24,0,7);x.fill()}x.fillStyle="#fff";for(const s of[-1,1]){x.beginPath();x.arc(hx+s*e+r*.07,ey-r*.08,r*.08,0,7);x.fill()}}
+    const my=hy+r*.32;x.fillStyle=BL;for(const s of[-1,1]){x.beginPath();x.ellipse(hx+s*r*.24,my,r*.3,r*.24,0,0,7);x.fill()}
+    x.fillStyle="#5b646e";for(const s of[-1,1])for(const [a,b] of[[.18,-.05],[.3,.05],[.22,.12]]){x.beginPath();x.arc(hx+s*r*a,my+r*b,r*.035,0,7);x.fill()}
+    x.fillStyle="#1d2130";x.beginPath();x.ellipse(hx,my-r*.2,r*.15,r*.1,0,0,7);x.fill();
+    x.strokeStyle="rgba(40,46,54,.7)";x.lineWidth=.8;for(const s of[-1,1])for(const k of[-1,0,1]){x.beginPath();x.moveTo(hx+s*r*.45,my+k*r*.06);x.lineTo(hx+s*r*1.05,my+k*r*.16-r*.04);x.stroke()}};
   if(hi){const k=1+.15*Math.sin(t*6);x.strokeStyle="#ffd34d";x.lineWidth=4;x.beginPath();x.ellipse(X,Y,26*k,9*k,0,0,7);x.stroke()}
   if(pose=="swim"||pose=="sleep"){const fl=pose=="sleep"?Math.sin(t*1.2)*1.2:Math.sin(t*3)*1.5;
     x.strokeStyle="rgba(255,255,255,.75)";x.lineWidth=2;x.beginPath();x.ellipse(X,Y-1,22,6,0,0,7);x.stroke();
     x.save();x.translate(X,Y-3+fl);x.scale(dir<0?-1:1,1);
-    x.fillStyle=B;x.beginPath();x.ellipse(-3,0,15,6,0,Math.PI,0);x.fill();x.fillStyle=BL;x.beginPath();x.ellipse(-3,0,12,2.4,0,Math.PI,0);x.fill();
-    x.fillStyle=B;x.beginPath();x.arc(12,-4,7,0,7);x.fill();x.fillStyle="#1d2130";
-    if(pose=="sleep"){x.fillRect(10,-6,3,1);x.fillRect(15,-6,3,1)}else{x.beginPath();x.arc(11.5,-5.5,1.4,0,7);x.arc(16,-5.5,1.4,0,7);x.fill()}
-    x.beginPath();x.ellipse(17.5,-2.5,2,1.4,0,0,7);x.fill();x.strokeStyle="#3b4048";x.lineWidth=.8;for(const k of[-1,0,1]){x.beginPath();x.moveTo(18,-1.6);x.lineTo(23,-2.5+k*2);x.stroke()}
+    x.fillStyle=B;x.beginPath();x.ellipse(-4,0,15,6,0,Math.PI,0);x.fill();x.fillStyle=BL;x.beginPath();x.ellipse(-4,0,11,2.2,0,Math.PI,0);x.fill();
     x.fillStyle=DK;x.beginPath();x.ellipse(-19,-1,4,2,.5,0,7);x.fill();x.restore();
-    if(pose=="sleep"&&Math.sin(t*.7)>.2){x.fillStyle="rgba(255,255,255,.9)";x.font="700 12px Rubik,sans-serif";x.textAlign="left";x.fillText("хр-р-р",X+14,Y-22-Math.sin(t*2)*2)}return}
+    face(X+(dir<0?-9:9),Y-9+fl,8,pose=="sleep");
+    if(pose=="sleep"&&Math.sin(t*.7)>.2){x.fillStyle="rgba(255,255,255,.9)";x.font="700 12px Rubik,sans-serif";x.textAlign="left";x.fillText("хр-р-р",X+16,Y-24-Math.sin(t*2)*2)}return}
   const w=pose=="walk",bob=w?Math.abs(Math.sin(t*7))*3:0,sq=w?1+Math.sin(t*14)*.05:1;
-  x.fillStyle="rgba(0,0,0,.22)";x.beginPath();x.ellipse(X,Y,15,5,0,0,7);x.fill();
+  x.fillStyle="rgba(0,0,0,.22)";x.beginPath();x.ellipse(X,Y,16,5,0,0,7);x.fill();
   x.save();x.translate(X,Y-bob);x.scale(dir<0?-1:1,1);
-  x.fillStyle=DK;x.beginPath();x.moveTo(-12,-3);x.lineTo(-20,-1);x.lineTo(-19,-7);x.closePath();x.fill();
-  x.fillStyle=B;x.beginPath();x.ellipse(-2,-9,13*sq,9/sq,-.25,0,7);x.fill();x.fillStyle=BL;x.beginPath();x.ellipse(1,-6,8,5,-.25,0,7);x.fill();
-  x.fillStyle=DK;for(const [a,b] of[[-8,-13],[-4,-15],[-10,-9]]){x.beginPath();x.arc(a,b,1.3,0,7);x.fill()}
-  x.fillStyle=B;x.beginPath();x.arc(9,-19,7.5,0,7);x.fill();
-  x.fillStyle=DK;x.save();x.translate(4,-4);x.rotate(w?Math.sin(t*7)*.4:.2);x.beginPath();x.ellipse(3,0,5,2.2,.6,0,7);x.fill();x.restore();
-  x.fillStyle="#1d2130";const bl=Math.sin(t*1.1+X)>.96;if(bl){x.fillRect(6,-21,3,1);x.fillRect(11,-21,3,1)}else{x.beginPath();x.arc(7.5,-20.5,1.6,0,7);x.arc(12,-20.5,1.6,0,7);x.fill();x.fillStyle="#fff";x.beginPath();x.arc(8,-21,.5,0,7);x.arc(12.5,-21,.5,0,7);x.fill()}
-  x.fillStyle="#1d2130";x.beginPath();x.ellipse(14,-17,2,1.4,0,0,7);x.fill();x.strokeStyle="#3b4048";x.lineWidth=.8;for(const k of[-1,0,1]){x.beginPath();x.moveTo(14.5,-16);x.lineTo(20,-17+k*2.2);x.stroke()}
-  x.restore()}
+  x.fillStyle=DK;x.beginPath();x.moveTo(-13,-3);x.lineTo(-22,0);x.lineTo(-21,-8);x.closePath();x.fill();
+  x.fillStyle=B;x.beginPath();x.ellipse(-2,-10,14*sq,10/sq,-.2,0,7);x.fill();x.fillStyle=BL;x.beginPath();x.ellipse(2,-7,8,5.5,-.2,0,7);x.fill();
+  x.fillStyle=DK;for(const [a,b] of[[-9,-14],[-5,-16],[-11,-9]]){x.beginPath();x.arc(a,b,1.3,0,7);x.fill()}
+  x.save();x.translate(5,-4);x.rotate(w?Math.sin(t*7)*.4:.2);x.fillStyle=DK;x.beginPath();x.ellipse(3,0,5.5,2.4,.6,0,7);x.fill();x.restore();
+  x.restore();
+  face(X+(dir<0?-6:6),Y-20-bob,9,false)}
 function sealPool(t,night){const {gx,gy,w,d}=SPOOL;
   P([iso(gx-.08,gy+d+.12),iso(gx+w+.15,gy+d+.12),iso(gx+w+.15,gy-.05)],"rgba(0,0,0,.12)");
   prism(gx,gy,w,d,7,0,"#eef3f6","#cfd8de","#b9c4cc");
@@ -486,7 +491,7 @@ function sealPool(t,night){const {gx,gy,w,d}=SPOOL;
   {const [X,Y]=iso(gx+w*.75,gy+d*.3,7);x.strokeStyle="#ff6fa8";x.lineWidth=4;x.beginPath();x.ellipse(X,Y-1+Math.sin(t*1.5)*1,9,4.5,0,0,7);x.stroke();x.strokeStyle="#ffffff";x.lineWidth=1.5;x.beginPath();x.ellipse(X,Y-1+Math.sin(t*1.5)*1,9,4.5,0,.3,1.1);x.stroke()}
   {const a=iso(gx+w-.02,gy+.35,7),b=iso(gx+w-.02,gy+.55,7);x.strokeStyle="#c0c7cd";x.lineWidth=2;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(a[0],a[1]-16);x.moveTo(b[0],b[1]);x.lineTo(b[0],b[1]-16);x.stroke()}
   if(SEALIN){const [X,Y]=iso(SEALIN.cx,SEALIN.cy,7);sealDraw(X,Y,t,SEALIN.pose,SEALIN.hi,SEALIN.dir)}
-  {const [X,Y]=iso(gx+w+.1,gy+d+.05);x.fillStyle="#7a5434";x.fillRect(X-1.5,Y-30,3,30);x.save();x.translate(X,Y-34);x.transform(1,-.5,0,1,0,0);x.fillStyle="#ffffff";x.strokeStyle="#3cc8e8";x.lineWidth=2;x.fillRect(-26,-9,52,15);x.strokeRect(-26,-9,52,15);x.fillStyle="#1d2130";x.font="800 7px Rubik,sans-serif";x.textAlign="center";x.fillText("БАССЕЙН РЕГИНЫ",0,1.5);x.restore()}
+  {const [X,Y]=iso(gx+w+.1,gy+d+.05);x.fillStyle="#7a5434";x.fillRect(X-1.5,Y-30,3,30);x.save();x.translate(X,Y-40);x.transform(1,-.5,0,1,0,0);x.fillStyle="#ffffff";x.strokeStyle="#3cc8e8";x.lineWidth=2;x.fillRect(-21,-13,42,23);x.strokeRect(-21,-13,42,23);x.fillStyle="#1d2130";x.font="800 7px Rubik,sans-serif";x.textAlign="center";x.fillText("БАССЕЙН",0,-3.5);x.fillStyle="#1f8fb0";x.fillText("РЕГИНЫ",0,5.5);x.restore()}
   if(night>0){const [X,Y]=iso(gx+w/2,gy+d/2,7);GLOW.push([X,Y,60,"#5fe0ff"])}}
 function lying(p,gx,gy,t,red=0,z0=0){if(LOOK[p.n]&&LOOK[p.n].seal){const [X,Y]=iso(gx+.05,gy,8+z0);sealDraw(X,Y,t,'sleep',p===sel,1);return}const h=p.h,skin=red?mix(SK[h%5],"#ff5a3c",red*.75):SK[h%5],shirt=SH[(h>>>3)%9],pants=PA[(h>>>7)%6],hair=HA[(h>>>11)%6];
   const [hx,hy]=iso(gx+.05,gy-.25,20+z0),[cx,cy]=iso(gx+.05,gy+.02,15+z0),[fx,fy]=iso(gx+.05,gy+.33,12+z0);x.lineCap="round";
